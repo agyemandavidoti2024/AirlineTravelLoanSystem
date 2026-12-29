@@ -1,0 +1,11 @@
+﻿# Visual Studio build output - do not commit these to GitHub
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local files
+.env
