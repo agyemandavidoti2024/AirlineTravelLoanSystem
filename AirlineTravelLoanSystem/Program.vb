@@ -1,13 +1,6 @@
-' =====================================================================
-' AirlineTravelLoanSystem
-' INFT 365 - Programming with VB.NET
-' Individual Assignment - Question 8
-' Student: Agyeman David Oti (UEB3219224) - Level 300
-' Lecturer: Dr. Kwabena Adu
-'
-' Program.vb - application entry point. The Login form is shown first,
-' so no module can be reached without signing in.
-' =====================================================================
+' AirlineTravelLoanSystem - INFT 365 Question 8
+' Agyeman David Oti (UEB3219224)
+' Entry point: the Login form is shown first.
 
 Imports System
 Imports System.Windows.Forms

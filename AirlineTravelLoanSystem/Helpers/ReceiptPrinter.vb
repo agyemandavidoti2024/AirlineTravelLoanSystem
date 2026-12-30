@@ -1,9 +1,4 @@
-' =====================================================================
-' ReceiptPrinter - builds the airline billing receipt text and
-' prints it with the built-in .NET printing classes, so no extra
-' library is needed. Users can print to paper or to PDF through
-' the standard Windows print dialog.
-' =====================================================================
+' Builds the billing receipt text and print document.
 
 Imports System
 Imports System.Drawing

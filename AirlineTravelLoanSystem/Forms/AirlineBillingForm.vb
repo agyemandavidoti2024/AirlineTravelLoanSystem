@@ -1,8 +1,5 @@
-' =====================================================================
-' AirlineBillingForm - Part B of Question 8.
-' Collects passenger details, asks BillingService to calculate the
-' bill, displays the summary and can generate a printable receipt.
-' =====================================================================
+' Airline ticket billing form (Question 8, Part B).
+' Calculations are done in BillingService.
 
 Imports System
 Imports System.Drawing

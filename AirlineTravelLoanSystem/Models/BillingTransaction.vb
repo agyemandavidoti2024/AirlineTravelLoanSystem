@@ -1,6 +1,4 @@
-' =====================================================================
-' BillingTransaction - model holding one completed airline ticket bill.
-' =====================================================================
+' Holds the details of one completed ticket bill.
 
 Imports System
 Imports System.Collections.Generic

@@ -1,7 +1,4 @@
-' =====================================================================
-' LoanService - travel loan eligibility and repayment business rules
-' from Question 8, kept separate from the user interface.
-' =====================================================================
+' Loan eligibility and repayment calculations for Question 8.
 
 Imports System
 

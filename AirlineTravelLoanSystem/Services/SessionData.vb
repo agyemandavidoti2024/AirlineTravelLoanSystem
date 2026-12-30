@@ -1,8 +1,5 @@
-' =====================================================================
-' SessionData - real figures collected during the current session.
-' The dashboard summary cards read from here, so every number shown
-' comes from work actually done in the application.
-' =====================================================================
+' Figures collected during the current session,
+' shown on the dashboard summary cards.
 
 Imports System
 Imports System.Collections.Generic

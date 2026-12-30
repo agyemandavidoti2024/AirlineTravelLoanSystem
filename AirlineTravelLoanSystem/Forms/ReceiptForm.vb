@@ -1,7 +1,4 @@
-' =====================================================================
-' ReceiptForm - previews the billing receipt and can print it
-' (paper or PDF through the Windows print dialog) or save it as text.
-' =====================================================================
+' Receipt preview with print and save options.
 
 Imports System
 Imports System.Drawing

@@ -1,9 +1,5 @@
-' =====================================================================
-' DashboardForm - Part D of Question 8.
-' Sidebar navigation to Airline Ticket Billing, Travel Loan
-' Management and About, session summary cards, quick actions,
-' recent transactions and Logout.
-' =====================================================================
+' Dashboard with sidebar navigation (Question 8, Part D).
+' Summary cards show figures from the current session.
 
 Imports System
 Imports System.Drawing
@@ -50,12 +46,12 @@ Public Class DashboardForm
         Dim btnAbout As Button = ThemeManager.SidebarButton(sidebar, "About", 278, False)
         AddHandler btnAbout.Click, AddressOf OpenAbout
 
-        Dim btnLogout As Button = ThemeManager.SidebarButton(sidebar, "Logout", 600, False)
+        Dim btnLogout As Button = ThemeManager.SidebarButton(sidebar, "Logout", 584, False)
         btnLogout.BackColor = ThemeManager.Orange
         AddHandler btnLogout.Click, Sub() Close()
 
-        ThemeManager.MakeLabel(sidebar, "Agyeman David Oti", 20, 540, True, 9.5, Color.White)
-        ThemeManager.MakeLabel(sidebar, "UEB3219224 - Level 300", 20, 562, False, 9,
+        ThemeManager.MakeLabel(sidebar, "Agyeman David Oti", 20, 524, True, 9.5, Color.White)
+        ThemeManager.MakeLabel(sidebar, "UEB3219224 - Level 300", 20, 546, False, 9,
                                Color.FromArgb(190, 215, 235))
         Controls.Add(sidebar)
     End Sub

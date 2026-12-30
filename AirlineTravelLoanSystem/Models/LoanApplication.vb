@@ -1,7 +1,4 @@
-' =====================================================================
-' LoanApplication - model holding one travel loan application and,
-' when eligible, its repayment calculation.
-' =====================================================================
+' Holds one travel loan application and its repayment.
 
 Imports System
 

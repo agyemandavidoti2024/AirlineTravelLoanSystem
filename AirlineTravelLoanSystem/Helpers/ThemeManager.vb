@@ -1,8 +1,5 @@
-' =====================================================================
-' ThemeManager - one design system for the whole application:
-' colours, fonts and factory methods that build consistent controls,
-' so every form looks like part of the same professional platform.
-' =====================================================================
+' Shared colours, fonts and control styles
+' so all forms have the same look.
 
 Imports System
 Imports System.ComponentModel
@@ -174,7 +171,7 @@ Public Class ThemeManager
             .Text = "   " & text,
             .Location = New Point(14, y),
             .Size = New Size(202, 48),
-            .Font = New Font("Segoe UI", 11, FontStyle.Bold),
+            .Font = New Font("Segoe UI", 10.5, FontStyle.Bold),
             .ForeColor = Color.White,
             .BackColor = If(active, SkyBlue, Navy),
             .FlatStyle = FlatStyle.Flat,

@@ -1,6 +1,4 @@
-' =====================================================================
-' AboutForm - project and student information.
-' =====================================================================
+' About form - student and course information.
 
 Imports System
 Imports System.Drawing

@@ -45,7 +45,7 @@ Every requirement in Question 8 was checked against the code.
 | Income 5,000, 1 year | Rejected, repayment disabled | Pass |
 | Empty name / letters for passengers | Warning message, no crash | Pass |
 
-## Design polish (senior developer pass)
+## Design features
 - Consistent navy header with orange accent stripe on every form
 - Hover effect on all buttons, cursor starts in the first input box
 - Enter key confirms (Calculate / Check Eligibility / Login),

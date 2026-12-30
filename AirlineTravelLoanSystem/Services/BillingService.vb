@@ -1,8 +1,5 @@
-' =====================================================================
-' BillingService - all airline ticket billing business rules from
-' Question 8, kept separate from the user interface so the form only
-' collects input and displays results.
-' =====================================================================
+' Ticket billing calculations for Question 8.
+' Prices, services, VAT and premium category are defined here.
 
 Imports System.Collections.Generic
 

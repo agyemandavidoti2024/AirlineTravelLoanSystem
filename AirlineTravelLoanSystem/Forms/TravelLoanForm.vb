@@ -1,9 +1,5 @@
-' =====================================================================
-' TravelLoanForm - Part C of Question 8.
-' Checks eligibility (income >= GH₵3,500 AND years employed >= 2),
-' disables repayment when rejected, and calculates repayment with
-' the amortization formula through LoanService.
-' =====================================================================
+' Travel loan form (Question 8, Part C).
+' Eligibility and repayment are handled in LoanService.
 
 Imports System
 Imports System.Drawing

@@ -1,8 +1,4 @@
-' =====================================================================
-' ValidationService - safe input checks shared by the forms.
-' Every check returns True/False instead of throwing an exception,
-' so invalid input shows a friendly message and never crashes.
-' =====================================================================
+' Input validation helpers shared by the forms.
 
 Imports System.Windows.Forms
 

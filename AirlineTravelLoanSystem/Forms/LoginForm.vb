@@ -1,9 +1,5 @@
-' =====================================================================
-' LoginForm - Part A of Question 8.
-' Hardcoded credentials: username "airlineadmin", password "travel300".
-' Correct credentials open the Dashboard; wrong credentials display
-' exactly "Invalid Login Credentials".
-' =====================================================================
+' Login form (Question 8, Part A).
+' Username: airlineadmin, Password: travel300
 
 Imports System
 Imports System.Drawing
