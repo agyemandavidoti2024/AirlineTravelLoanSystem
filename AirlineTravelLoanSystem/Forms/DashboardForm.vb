@@ -32,21 +32,21 @@ Public Class DashboardForm
         ThemeManager.MakeLabel(sidebar, "Airline Travel Loan", 20, 56, False, 9.5,
                                Color.FromArgb(190, 215, 235))
 
-        Dim btnDashboard As Button = ThemeManager.SidebarButton(sidebar, "Dashboard", 110, True)
+        Dim btnDashboard As Button = ThemeManager.SidebarButton(sidebar, "▦   Dashboard", 110, True)
         AddHandler btnDashboard.Click, Sub() RefreshDashboard()
 
         Dim btnBilling As Button = ThemeManager.SidebarButton(
-            sidebar, "Airline Ticket Billing", 166, False)
+            sidebar, "✈   Airline Ticket Billing", 166, False)
         AddHandler btnBilling.Click, AddressOf OpenBilling
 
         Dim btnLoan As Button = ThemeManager.SidebarButton(
-            sidebar, "Travel Loan Management", 222, False)
+            sidebar, "◉   Travel Loan Management", 222, False)
         AddHandler btnLoan.Click, AddressOf OpenLoan
 
-        Dim btnAbout As Button = ThemeManager.SidebarButton(sidebar, "About", 278, False)
+        Dim btnAbout As Button = ThemeManager.SidebarButton(sidebar, "ⓘ   About", 278, False)
         AddHandler btnAbout.Click, AddressOf OpenAbout
 
-        Dim btnLogout As Button = ThemeManager.SidebarButton(sidebar, "Logout", 584, False)
+        Dim btnLogout As Button = ThemeManager.SidebarButton(sidebar, "⏻   Logout", 584, False)
         btnLogout.BackColor = ThemeManager.Orange
         AddHandler btnLogout.Click, Sub() Close()
 
@@ -58,14 +58,22 @@ Public Class DashboardForm
 
     Private Sub BuildContent()
         ThemeManager.MakeLabel(Me, "Welcome, Airline Administrator", 262, 28, True, 18)
-        ThemeManager.MakeLabel(Me, DateTime.Today.ToString("dddd, dd MMMM yyyy"),
+        ThemeManager.MakeLabel(Me, DateTime.Today.ToString("dddd, dd MMMM yyyy") &
+                               "   •   Ticket billing and travel loan management",
                                262, 64, False, 10.5, ThemeManager.GreyText)
+        Dim banner As New PictureBox With {
+            .Location = New Point(912, 20),
+            .Size = New Size(170, 68),
+            .SizeMode = PictureBoxSizeMode.StretchImage,
+            .Image = ThemeManager.BackgroundImage("bg_hero")
+        }
+        Controls.Add(banner)
 
         ' Session summary cards (real figures from SessionData).
-        lblTickets = StatCard(262, 104, "Total Tickets Processed", ThemeManager.SkyBlue)
-        lblBillingTotal = StatCard(472, 104, "Total Billing Amount", ThemeManager.Teal)
-        lblLoans = StatCard(682, 104, "Loan Applications", ThemeManager.Orange)
-        lblEligible = StatCard(892, 104, "Eligible Loans", ThemeManager.Green)
+        lblTickets = StatCard(262, 104, "TOTAL TICKETS", "✈", ThemeManager.SkyBlue)
+        lblBillingTotal = StatCard(472, 104, "TOTAL BILLING", "₵", ThemeManager.Teal)
+        lblLoans = StatCard(682, 104, "LOAN APPLICATIONS", "◉", ThemeManager.Orange)
+        lblEligible = StatCard(892, 104, "ELIGIBLE LOANS", "✓", ThemeManager.Green)
 
         ' Quick actions.
         ThemeManager.MakeLabel(Me, "Quick Actions", 262, 238, True, 13)
@@ -90,7 +98,7 @@ Public Class DashboardForm
 
     ' One summary card; returns its value label for refreshing.
     Private Function StatCard(x As Integer, y As Integer, title As String,
-                              accent As Color) As Label
+                              icon As String, accent As Color) As Label
         Dim card As RoundedPanel = ThemeManager.Card(Me, x, y, 190, 104)
         Dim stripe As New Panel With {
             .Location = New Point(0, 0),
@@ -98,8 +106,9 @@ Public Class DashboardForm
             .BackColor = accent
         }
         card.Controls.Add(stripe)
-        ThemeManager.MakeLabel(card, title, 16, 18, False, 9.5, ThemeManager.GreyText)
-        Return ThemeManager.MakeLabel(card, "0", 16, 46, True, 20)
+        ThemeManager.MakeLabel(card, title, 16, 20, True, 8.5, ThemeManager.GreyText)
+        ThemeManager.MakeLabel(card, icon, 148, 14, True, 16, accent)
+        Return ThemeManager.MakeLabel(card, "0", 16, 48, True, 20)
     End Function
 
     ' Updates cards and recent list from the session figures.

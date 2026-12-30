@@ -102,10 +102,16 @@ Public Class AirlineBillingForm
         lblSubtotal = SummaryRow(card, "Subtotal:", 192)
         lblVat = SummaryRow(card, "VAT (15%):", 236)
 
-        ThemeManager.MakeLabel(card, "Final Bill:", 28, 292, True, 13)
-        lblFinalBill = ThemeManager.MakeLabel(card, "GH₵0.00", 300, 288, True, 16,
-                                              ThemeManager.Orange)
-        lblClassification = ThemeManager.MakeLabel(card, "", 28, 348, True, 12,
+        Dim band As New Panel With {
+            .Location = New Point(0, 282),
+            .Size = New Size(478, 56),
+            .BackColor = ThemeManager.Navy
+        }
+        card.Controls.Add(band)
+        ThemeManager.MakeLabel(band, "FINAL BILL", 28, 17, True, 12, Color.White)
+        lblFinalBill = ThemeManager.MakeLabel(band, "GH₵0.00", 300, 12, True, 17,
+                                              Color.White)
+        lblClassification = ThemeManager.MakeLabel(card, "", 28, 356, True, 12,
                                                    ThemeManager.Green)
     End Sub
 

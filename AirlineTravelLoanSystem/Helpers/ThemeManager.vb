@@ -21,8 +21,8 @@ Public Class ThemeManager
     Public Shared ReadOnly Green As Color = Color.FromArgb(22, 140, 60)
     Public Shared ReadOnly Red As Color = Color.FromArgb(200, 40, 40)
     Public Shared ReadOnly GreyText As Color = Color.FromArgb(95, 110, 125)
-    Public Shared ReadOnly LightBackground As Color = Color.FromArgb(238, 245, 250)
-    Public Shared ReadOnly SummaryBackground As Color = Color.FromArgb(232, 242, 250)
+    Public Shared ReadOnly LightBackground As Color = Color.FromArgb(244, 246, 248)
+    Public Shared ReadOnly SummaryBackground As Color = Color.FromArgb(255, 255, 255)
     Public Shared ReadOnly BorderGrey As Color = Color.FromArgb(200, 212, 222)
 
     ' Fonts
@@ -90,8 +90,16 @@ Public Class ThemeManager
             .Size = New Size(form.ClientSize.Width, 6),
             .BackColor = Orange
         }
+        Dim lblPlane As New Label With {
+            .Text = "✈",
+            .Font = New Font("Segoe UI", 30, FontStyle.Bold),
+            .ForeColor = Color.FromArgb(120, 180, 220),
+            .Location = New Point(form.ClientSize.Width - 84, 22),
+            .AutoSize = True
+        }
         header.Controls.Add(lblTitle)
         header.Controls.Add(lblSubtitle)
+        header.Controls.Add(lblPlane)
         form.Controls.Add(header)
         form.Controls.Add(accent)
     End Sub
@@ -132,7 +140,7 @@ Public Class ThemeManager
                                        width As Integer) As TextBox
         Dim box As New TextBox With {
             .Location = New Point(x, y),
-            .Size = New Size(width, 30),
+            .Size = New Size(width, 32),
             .Font = BodyFont,
             .BorderStyle = BorderStyle.FixedSingle
         }
@@ -156,7 +164,10 @@ Public Class ThemeManager
             .Cursor = Cursors.Hand
         }
         button.FlatAppearance.BorderSize = 0
-        button.FlatAppearance.MouseOverBackColor = SkyHover
+        button.FlatAppearance.MouseOverBackColor = Color.FromArgb(
+            Math.Min(255, backColor.R + 28),
+            Math.Min(255, backColor.G + 28),
+            Math.Min(255, backColor.B + 28))
         parent.Controls.Add(button)
         Return button
     End Function

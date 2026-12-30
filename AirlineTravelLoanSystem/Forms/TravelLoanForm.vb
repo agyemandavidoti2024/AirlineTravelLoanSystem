@@ -74,15 +74,21 @@ Public Class TravelLoanForm
         ThemeManager.MakeLabel(card, "Loan Duration:", 28, 192, False, 11)
         ThemeManager.MakeLabel(card, "2 years (24 months)", 300, 192, True, 11)
 
-        ThemeManager.MakeLabel(card, "Monthly Repayment:", 28, 248, True, 12)
-        lblMonthlyRepayment = ThemeManager.MakeLabel(card, "GH₵0.00", 300, 246, True, 14,
-                                                     ThemeManager.Orange)
+        Dim band As New Panel With {
+            .Location = New Point(0, 238),
+            .Size = New Size(478, 92),
+            .BackColor = ThemeManager.Navy
+        }
+        card.Controls.Add(band)
+        ThemeManager.MakeLabel(band, "MONTHLY REPAYMENT", 28, 14, True, 11, Color.White)
+        lblMonthlyRepayment = ThemeManager.MakeLabel(band, "GH₵0.00", 300, 10, True, 15,
+                                                     Color.White)
+        ThemeManager.MakeLabel(band, "TOTAL REPAYMENT", 28, 54, True, 11,
+                               Color.FromArgb(190, 215, 235))
+        lblTotalRepayment = ThemeManager.MakeLabel(band, "GH₵0.00", 300, 50, True, 15,
+                                                   Color.FromArgb(190, 215, 235))
 
-        ThemeManager.MakeLabel(card, "Total Repayment:", 28, 292, True, 12)
-        lblTotalRepayment = ThemeManager.MakeLabel(card, "GH₵0.00", 300, 290, True, 14,
-                                                   ThemeManager.Orange)
-
-        lblMessage = ThemeManager.MakeLabel(card, "", 28, 352, True, 12)
+        lblMessage = ThemeManager.MakeLabel(card, "", 28, 356, True, 12)
     End Sub
 
     Private Sub BuildButtons()
