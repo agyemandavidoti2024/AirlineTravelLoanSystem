@@ -111,9 +111,9 @@ Partial Class frmTravelLoan
         Me.grpApplicant.BackColor = System.Drawing.Color.FromArgb(255, 255, 255)
         Me.grpApplicant.Font = New System.Drawing.Font("Segoe UI", 11!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.grpApplicant.ForeColor = System.Drawing.Color.FromArgb(15, 42, 68)
-        Me.grpApplicant.Location = New System.Drawing.Point(30, 135)
+        Me.grpApplicant.Location = New System.Drawing.Point(30, 130)
         Me.grpApplicant.Name = "grpApplicant"
-        Me.grpApplicant.Size = New System.Drawing.Size(420, 470)
+        Me.grpApplicant.Size = New System.Drawing.Size(420, 430)
         Me.grpApplicant.TabIndex = 4
         Me.grpApplicant.Text = "Applicant Details"
         ' lblApplicantName
@@ -121,7 +121,7 @@ Partial Class frmTravelLoan
         Me.lblApplicantName.AutoSize = False
         Me.lblApplicantName.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblApplicantName.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblApplicantName.Location = New System.Drawing.Point(20, 38)
+        Me.lblApplicantName.Location = New System.Drawing.Point(20, 32)
         Me.lblApplicantName.Name = "lblApplicantName"
         Me.lblApplicantName.Size = New System.Drawing.Size(375, 25)
         Me.lblApplicantName.TabIndex = 5
@@ -130,7 +130,7 @@ Partial Class frmTravelLoan
         '
         Me.txtApplicantName.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtApplicantName.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.txtApplicantName.Location = New System.Drawing.Point(20, 65)
+        Me.txtApplicantName.Location = New System.Drawing.Point(20, 59)
         Me.txtApplicantName.Name = "txtApplicantName"
         Me.txtApplicantName.Size = New System.Drawing.Size(375, 30)
         Me.txtApplicantName.TabIndex = 6
@@ -141,7 +141,7 @@ Partial Class frmTravelLoan
         Me.lblMonthlyIncome.AutoSize = False
         Me.lblMonthlyIncome.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblMonthlyIncome.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblMonthlyIncome.Location = New System.Drawing.Point(20, 118)
+        Me.lblMonthlyIncome.Location = New System.Drawing.Point(20, 104)
         Me.lblMonthlyIncome.Name = "lblMonthlyIncome"
         Me.lblMonthlyIncome.Size = New System.Drawing.Size(375, 25)
         Me.lblMonthlyIncome.TabIndex = 7
@@ -150,7 +150,7 @@ Partial Class frmTravelLoan
         '
         Me.txtMonthlyIncome.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtMonthlyIncome.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.txtMonthlyIncome.Location = New System.Drawing.Point(20, 145)
+        Me.txtMonthlyIncome.Location = New System.Drawing.Point(20, 131)
         Me.txtMonthlyIncome.Name = "txtMonthlyIncome"
         Me.txtMonthlyIncome.Size = New System.Drawing.Size(375, 30)
         Me.txtMonthlyIncome.TabIndex = 8
@@ -161,7 +161,7 @@ Partial Class frmTravelLoan
         Me.lblYearsEmployed.AutoSize = False
         Me.lblYearsEmployed.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblYearsEmployed.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblYearsEmployed.Location = New System.Drawing.Point(20, 198)
+        Me.lblYearsEmployed.Location = New System.Drawing.Point(20, 176)
         Me.lblYearsEmployed.Name = "lblYearsEmployed"
         Me.lblYearsEmployed.Size = New System.Drawing.Size(375, 25)
         Me.lblYearsEmployed.TabIndex = 9
@@ -170,7 +170,7 @@ Partial Class frmTravelLoan
         '
         Me.txtYearsEmployed.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtYearsEmployed.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.txtYearsEmployed.Location = New System.Drawing.Point(20, 225)
+        Me.txtYearsEmployed.Location = New System.Drawing.Point(20, 203)
         Me.txtYearsEmployed.Name = "txtYearsEmployed"
         Me.txtYearsEmployed.Size = New System.Drawing.Size(375, 30)
         Me.txtYearsEmployed.TabIndex = 10
@@ -181,7 +181,7 @@ Partial Class frmTravelLoan
         Me.lblLoanAmount.AutoSize = False
         Me.lblLoanAmount.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblLoanAmount.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblLoanAmount.Location = New System.Drawing.Point(20, 278)
+        Me.lblLoanAmount.Location = New System.Drawing.Point(20, 248)
         Me.lblLoanAmount.Name = "lblLoanAmount"
         Me.lblLoanAmount.Size = New System.Drawing.Size(375, 25)
         Me.lblLoanAmount.TabIndex = 11
@@ -190,7 +190,7 @@ Partial Class frmTravelLoan
         '
         Me.txtLoanAmount.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtLoanAmount.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.txtLoanAmount.Location = New System.Drawing.Point(20, 305)
+        Me.txtLoanAmount.Location = New System.Drawing.Point(20, 275)
         Me.txtLoanAmount.Name = "txtLoanAmount"
         Me.txtLoanAmount.Size = New System.Drawing.Size(375, 30)
         Me.txtLoanAmount.TabIndex = 12
@@ -201,7 +201,7 @@ Partial Class frmTravelLoan
         Me.lblLoanTerms.AutoSize = False
         Me.lblLoanTerms.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblLoanTerms.ForeColor = System.Drawing.Color.FromArgb(108, 117, 125)
-        Me.lblLoanTerms.Location = New System.Drawing.Point(20, 375)
+        Me.lblLoanTerms.Location = New System.Drawing.Point(20, 335)
         Me.lblLoanTerms.Name = "lblLoanTerms"
         Me.lblLoanTerms.Size = New System.Drawing.Size(375, 55)
         Me.lblLoanTerms.TabIndex = 13
@@ -219,9 +219,9 @@ Partial Class frmTravelLoan
         Me.grpLoanSummary.BackColor = System.Drawing.Color.FromArgb(232, 242, 250)
         Me.grpLoanSummary.Font = New System.Drawing.Font("Segoe UI", 11!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.grpLoanSummary.ForeColor = System.Drawing.Color.FromArgb(15, 42, 68)
-        Me.grpLoanSummary.Location = New System.Drawing.Point(480, 135)
+        Me.grpLoanSummary.Location = New System.Drawing.Point(480, 130)
         Me.grpLoanSummary.Name = "grpLoanSummary"
-        Me.grpLoanSummary.Size = New System.Drawing.Size(410, 470)
+        Me.grpLoanSummary.Size = New System.Drawing.Size(410, 430)
         Me.grpLoanSummary.TabIndex = 14
         Me.grpLoanSummary.Text = "Loan Summary"
         ' lblEligibilityText
@@ -229,7 +229,7 @@ Partial Class frmTravelLoan
         Me.lblEligibilityText.AutoSize = False
         Me.lblEligibilityText.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblEligibilityText.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblEligibilityText.Location = New System.Drawing.Point(20, 55)
+        Me.lblEligibilityText.Location = New System.Drawing.Point(20, 45)
         Me.lblEligibilityText.Name = "lblEligibilityText"
         Me.lblEligibilityText.Size = New System.Drawing.Size(190, 28)
         Me.lblEligibilityText.TabIndex = 15
@@ -239,7 +239,7 @@ Partial Class frmTravelLoan
         Me.lblEligibility.AutoSize = False
         Me.lblEligibility.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblEligibility.ForeColor = System.Drawing.Color.FromArgb(108, 117, 125)
-        Me.lblEligibility.Location = New System.Drawing.Point(205, 55)
+        Me.lblEligibility.Location = New System.Drawing.Point(205, 45)
         Me.lblEligibility.Name = "lblEligibility"
         Me.lblEligibility.Size = New System.Drawing.Size(180, 28)
         Me.lblEligibility.TabIndex = 16
@@ -250,7 +250,7 @@ Partial Class frmTravelLoan
         Me.lblMonthlyRepaymentText.AutoSize = False
         Me.lblMonthlyRepaymentText.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblMonthlyRepaymentText.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblMonthlyRepaymentText.Location = New System.Drawing.Point(20, 115)
+        Me.lblMonthlyRepaymentText.Location = New System.Drawing.Point(20, 100)
         Me.lblMonthlyRepaymentText.Name = "lblMonthlyRepaymentText"
         Me.lblMonthlyRepaymentText.Size = New System.Drawing.Size(190, 28)
         Me.lblMonthlyRepaymentText.TabIndex = 17
@@ -260,7 +260,7 @@ Partial Class frmTravelLoan
         Me.lblMonthlyRepayment.AutoSize = False
         Me.lblMonthlyRepayment.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblMonthlyRepayment.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblMonthlyRepayment.Location = New System.Drawing.Point(205, 115)
+        Me.lblMonthlyRepayment.Location = New System.Drawing.Point(205, 100)
         Me.lblMonthlyRepayment.Name = "lblMonthlyRepayment"
         Me.lblMonthlyRepayment.Size = New System.Drawing.Size(180, 28)
         Me.lblMonthlyRepayment.TabIndex = 18
@@ -271,7 +271,7 @@ Partial Class frmTravelLoan
         Me.lblTotalRepaymentText.AutoSize = False
         Me.lblTotalRepaymentText.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTotalRepaymentText.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblTotalRepaymentText.Location = New System.Drawing.Point(20, 175)
+        Me.lblTotalRepaymentText.Location = New System.Drawing.Point(20, 155)
         Me.lblTotalRepaymentText.Name = "lblTotalRepaymentText"
         Me.lblTotalRepaymentText.Size = New System.Drawing.Size(190, 28)
         Me.lblTotalRepaymentText.TabIndex = 19
@@ -281,7 +281,7 @@ Partial Class frmTravelLoan
         Me.lblTotalRepayment.AutoSize = False
         Me.lblTotalRepayment.Font = New System.Drawing.Font("Segoe UI", 12!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTotalRepayment.ForeColor = System.Drawing.Color.FromArgb(230, 110, 0)
-        Me.lblTotalRepayment.Location = New System.Drawing.Point(205, 175)
+        Me.lblTotalRepayment.Location = New System.Drawing.Point(205, 155)
         Me.lblTotalRepayment.Name = "lblTotalRepayment"
         Me.lblTotalRepayment.Size = New System.Drawing.Size(180, 28)
         Me.lblTotalRepayment.TabIndex = 20
@@ -292,7 +292,7 @@ Partial Class frmTravelLoan
         Me.lblApplicantSummary.AutoSize = False
         Me.lblApplicantSummary.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblApplicantSummary.ForeColor = System.Drawing.Color.FromArgb(108, 117, 125)
-        Me.lblApplicantSummary.Location = New System.Drawing.Point(20, 240)
+        Me.lblApplicantSummary.Location = New System.Drawing.Point(20, 215)
         Me.lblApplicantSummary.Name = "lblApplicantSummary"
         Me.lblApplicantSummary.Size = New System.Drawing.Size(370, 60)
         Me.lblApplicantSummary.TabIndex = 21
@@ -303,9 +303,9 @@ Partial Class frmTravelLoan
         Me.lblLoanMessage.AutoSize = False
         Me.lblLoanMessage.Font = New System.Drawing.Font("Segoe UI", 12!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblLoanMessage.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblLoanMessage.Location = New System.Drawing.Point(20, 320)
+        Me.lblLoanMessage.Location = New System.Drawing.Point(20, 295)
         Me.lblLoanMessage.Name = "lblLoanMessage"
-        Me.lblLoanMessage.Size = New System.Drawing.Size(370, 70)
+        Me.lblLoanMessage.Size = New System.Drawing.Size(370, 65)
         Me.lblLoanMessage.TabIndex = 22
         Me.lblLoanMessage.Text = ""
         Me.lblLoanMessage.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -314,9 +314,9 @@ Partial Class frmTravelLoan
         Me.btnCheckEligibility.BackColor = System.Drawing.Color.FromArgb(2, 119, 182)
         Me.btnCheckEligibility.Font = New System.Drawing.Font("Segoe UI", 11!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnCheckEligibility.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255)
-        Me.btnCheckEligibility.Location = New System.Drawing.Point(30, 630)
+        Me.btnCheckEligibility.Location = New System.Drawing.Point(30, 575)
         Me.btnCheckEligibility.Name = "btnCheckEligibility"
-        Me.btnCheckEligibility.Size = New System.Drawing.Size(210, 48)
+        Me.btnCheckEligibility.Size = New System.Drawing.Size(210, 45)
         Me.btnCheckEligibility.TabIndex = 23
         Me.btnCheckEligibility.Text = "Check Eligibility"
         Me.btnCheckEligibility.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -329,9 +329,9 @@ Partial Class frmTravelLoan
         Me.btnCalculateRepayment.BackColor = System.Drawing.Color.FromArgb(0, 128, 128)
         Me.btnCalculateRepayment.Font = New System.Drawing.Font("Segoe UI", 11!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnCalculateRepayment.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255)
-        Me.btnCalculateRepayment.Location = New System.Drawing.Point(255, 630)
+        Me.btnCalculateRepayment.Location = New System.Drawing.Point(255, 575)
         Me.btnCalculateRepayment.Name = "btnCalculateRepayment"
-        Me.btnCalculateRepayment.Size = New System.Drawing.Size(230, 48)
+        Me.btnCalculateRepayment.Size = New System.Drawing.Size(230, 45)
         Me.btnCalculateRepayment.TabIndex = 24
         Me.btnCalculateRepayment.Text = "Calculate Repayment"
         Me.btnCalculateRepayment.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -345,9 +345,9 @@ Partial Class frmTravelLoan
         Me.btnClear.BackColor = System.Drawing.Color.FromArgb(90, 105, 120)
         Me.btnClear.Font = New System.Drawing.Font("Segoe UI", 11!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnClear.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255)
-        Me.btnClear.Location = New System.Drawing.Point(500, 630)
+        Me.btnClear.Location = New System.Drawing.Point(500, 575)
         Me.btnClear.Name = "btnClear"
-        Me.btnClear.Size = New System.Drawing.Size(170, 48)
+        Me.btnClear.Size = New System.Drawing.Size(170, 45)
         Me.btnClear.TabIndex = 25
         Me.btnClear.Text = "Clear"
         Me.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -360,9 +360,9 @@ Partial Class frmTravelLoan
         Me.btnBack.BackColor = System.Drawing.Color.FromArgb(15, 42, 68)
         Me.btnBack.Font = New System.Drawing.Font("Segoe UI", 11!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnBack.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255)
-        Me.btnBack.Location = New System.Drawing.Point(700, 630)
+        Me.btnBack.Location = New System.Drawing.Point(700, 575)
         Me.btnBack.Name = "btnBack"
-        Me.btnBack.Size = New System.Drawing.Size(190, 48)
+        Me.btnBack.Size = New System.Drawing.Size(190, 45)
         Me.btnBack.TabIndex = 26
         Me.btnBack.Text = "Back to Dashboard"
         Me.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -378,7 +378,7 @@ Partial Class frmTravelLoan
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(244, 247, 250)
-        Me.ClientSize = New System.Drawing.Size(920, 710)
+        Me.ClientSize = New System.Drawing.Size(920, 635)
         Me.Controls.Add(Me.pnlHeader)
         Me.Controls.Add(Me.pnlAccent)
         Me.Controls.Add(Me.grpApplicant)

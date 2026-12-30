@@ -122,9 +122,9 @@ Partial Class frmAirlineBilling
         Me.grpPassenger.BackColor = System.Drawing.Color.FromArgb(255, 255, 255)
         Me.grpPassenger.Font = New System.Drawing.Font("Segoe UI", 11!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.grpPassenger.ForeColor = System.Drawing.Color.FromArgb(15, 42, 68)
-        Me.grpPassenger.Location = New System.Drawing.Point(30, 135)
+        Me.grpPassenger.Location = New System.Drawing.Point(30, 130)
         Me.grpPassenger.Name = "grpPassenger"
-        Me.grpPassenger.Size = New System.Drawing.Size(420, 500)
+        Me.grpPassenger.Size = New System.Drawing.Size(420, 445)
         Me.grpPassenger.TabIndex = 4
         Me.grpPassenger.Text = "Passenger Details"
         ' lblPassengerName
@@ -132,7 +132,7 @@ Partial Class frmAirlineBilling
         Me.lblPassengerName.AutoSize = False
         Me.lblPassengerName.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPassengerName.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblPassengerName.Location = New System.Drawing.Point(20, 38)
+        Me.lblPassengerName.Location = New System.Drawing.Point(20, 32)
         Me.lblPassengerName.Name = "lblPassengerName"
         Me.lblPassengerName.Size = New System.Drawing.Size(375, 25)
         Me.lblPassengerName.TabIndex = 5
@@ -141,7 +141,7 @@ Partial Class frmAirlineBilling
         '
         Me.txtPassengerName.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPassengerName.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.txtPassengerName.Location = New System.Drawing.Point(20, 65)
+        Me.txtPassengerName.Location = New System.Drawing.Point(20, 58)
         Me.txtPassengerName.Name = "txtPassengerName"
         Me.txtPassengerName.Size = New System.Drawing.Size(375, 30)
         Me.txtPassengerName.TabIndex = 6
@@ -152,7 +152,7 @@ Partial Class frmAirlineBilling
         Me.lblTravelClass.AutoSize = False
         Me.lblTravelClass.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTravelClass.ForeColor = System.Drawing.Color.FromArgb(15, 42, 68)
-        Me.lblTravelClass.Location = New System.Drawing.Point(20, 112)
+        Me.lblTravelClass.Location = New System.Drawing.Point(20, 100)
         Me.lblTravelClass.Name = "lblTravelClass"
         Me.lblTravelClass.Size = New System.Drawing.Size(375, 25)
         Me.lblTravelClass.TabIndex = 7
@@ -162,7 +162,7 @@ Partial Class frmAirlineBilling
         Me.rdoEconomy.AutoSize = False
         Me.rdoEconomy.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.rdoEconomy.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.rdoEconomy.Location = New System.Drawing.Point(20, 142)
+        Me.rdoEconomy.Location = New System.Drawing.Point(20, 128)
         Me.rdoEconomy.Name = "rdoEconomy"
         Me.rdoEconomy.Size = New System.Drawing.Size(375, 28)
         Me.rdoEconomy.TabIndex = 8
@@ -173,7 +173,7 @@ Partial Class frmAirlineBilling
         Me.rdoBusiness.AutoSize = False
         Me.rdoBusiness.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.rdoBusiness.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.rdoBusiness.Location = New System.Drawing.Point(20, 175)
+        Me.rdoBusiness.Location = New System.Drawing.Point(20, 158)
         Me.rdoBusiness.Name = "rdoBusiness"
         Me.rdoBusiness.Size = New System.Drawing.Size(375, 28)
         Me.rdoBusiness.TabIndex = 9
@@ -183,7 +183,7 @@ Partial Class frmAirlineBilling
         Me.rdoFirst.AutoSize = False
         Me.rdoFirst.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.rdoFirst.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.rdoFirst.Location = New System.Drawing.Point(20, 208)
+        Me.rdoFirst.Location = New System.Drawing.Point(20, 188)
         Me.rdoFirst.Name = "rdoFirst"
         Me.rdoFirst.Size = New System.Drawing.Size(375, 28)
         Me.rdoFirst.TabIndex = 10
@@ -193,7 +193,7 @@ Partial Class frmAirlineBilling
         Me.lblPassengers.AutoSize = False
         Me.lblPassengers.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPassengers.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblPassengers.Location = New System.Drawing.Point(20, 252)
+        Me.lblPassengers.Location = New System.Drawing.Point(20, 226)
         Me.lblPassengers.Name = "lblPassengers"
         Me.lblPassengers.Size = New System.Drawing.Size(375, 25)
         Me.lblPassengers.TabIndex = 11
@@ -202,7 +202,7 @@ Partial Class frmAirlineBilling
         '
         Me.txtPassengers.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPassengers.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.txtPassengers.Location = New System.Drawing.Point(20, 280)
+        Me.txtPassengers.Location = New System.Drawing.Point(20, 252)
         Me.txtPassengers.Name = "txtPassengers"
         Me.txtPassengers.Size = New System.Drawing.Size(375, 30)
         Me.txtPassengers.TabIndex = 12
@@ -213,7 +213,7 @@ Partial Class frmAirlineBilling
         Me.lblServices.AutoSize = False
         Me.lblServices.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblServices.ForeColor = System.Drawing.Color.FromArgb(15, 42, 68)
-        Me.lblServices.Location = New System.Drawing.Point(20, 328)
+        Me.lblServices.Location = New System.Drawing.Point(20, 298)
         Me.lblServices.Name = "lblServices"
         Me.lblServices.Size = New System.Drawing.Size(375, 25)
         Me.lblServices.TabIndex = 13
@@ -223,7 +223,7 @@ Partial Class frmAirlineBilling
         Me.chkExtraBaggage.AutoSize = False
         Me.chkExtraBaggage.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkExtraBaggage.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.chkExtraBaggage.Location = New System.Drawing.Point(20, 358)
+        Me.chkExtraBaggage.Location = New System.Drawing.Point(20, 324)
         Me.chkExtraBaggage.Name = "chkExtraBaggage"
         Me.chkExtraBaggage.Size = New System.Drawing.Size(375, 28)
         Me.chkExtraBaggage.TabIndex = 14
@@ -233,7 +233,7 @@ Partial Class frmAirlineBilling
         Me.chkInFlightMeal.AutoSize = False
         Me.chkInFlightMeal.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkInFlightMeal.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.chkInFlightMeal.Location = New System.Drawing.Point(20, 390)
+        Me.chkInFlightMeal.Location = New System.Drawing.Point(20, 352)
         Me.chkInFlightMeal.Name = "chkInFlightMeal"
         Me.chkInFlightMeal.Size = New System.Drawing.Size(375, 28)
         Me.chkInFlightMeal.TabIndex = 15
@@ -243,7 +243,7 @@ Partial Class frmAirlineBilling
         Me.chkPriorityBoarding.AutoSize = False
         Me.chkPriorityBoarding.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkPriorityBoarding.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.chkPriorityBoarding.Location = New System.Drawing.Point(20, 422)
+        Me.chkPriorityBoarding.Location = New System.Drawing.Point(20, 380)
         Me.chkPriorityBoarding.Name = "chkPriorityBoarding"
         Me.chkPriorityBoarding.Size = New System.Drawing.Size(375, 28)
         Me.chkPriorityBoarding.TabIndex = 16
@@ -253,7 +253,7 @@ Partial Class frmAirlineBilling
         Me.lblServiceNote.AutoSize = False
         Me.lblServiceNote.Font = New System.Drawing.Font("Segoe UI", 9!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblServiceNote.ForeColor = System.Drawing.Color.FromArgb(108, 117, 125)
-        Me.lblServiceNote.Location = New System.Drawing.Point(20, 458)
+        Me.lblServiceNote.Location = New System.Drawing.Point(20, 412)
         Me.lblServiceNote.Name = "lblServiceNote"
         Me.lblServiceNote.Size = New System.Drawing.Size(375, 25)
         Me.lblServiceNote.TabIndex = 17
@@ -275,9 +275,9 @@ Partial Class frmAirlineBilling
         Me.grpBillSummary.BackColor = System.Drawing.Color.FromArgb(232, 242, 250)
         Me.grpBillSummary.Font = New System.Drawing.Font("Segoe UI", 11!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.grpBillSummary.ForeColor = System.Drawing.Color.FromArgb(15, 42, 68)
-        Me.grpBillSummary.Location = New System.Drawing.Point(480, 135)
+        Me.grpBillSummary.Location = New System.Drawing.Point(480, 130)
         Me.grpBillSummary.Name = "grpBillSummary"
-        Me.grpBillSummary.Size = New System.Drawing.Size(410, 500)
+        Me.grpBillSummary.Size = New System.Drawing.Size(410, 445)
         Me.grpBillSummary.TabIndex = 18
         Me.grpBillSummary.Text = "Bill Summary"
         ' lblTicketChargesText
@@ -285,7 +285,7 @@ Partial Class frmAirlineBilling
         Me.lblTicketChargesText.AutoSize = False
         Me.lblTicketChargesText.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTicketChargesText.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblTicketChargesText.Location = New System.Drawing.Point(20, 55)
+        Me.lblTicketChargesText.Location = New System.Drawing.Point(20, 45)
         Me.lblTicketChargesText.Name = "lblTicketChargesText"
         Me.lblTicketChargesText.Size = New System.Drawing.Size(190, 28)
         Me.lblTicketChargesText.TabIndex = 19
@@ -295,7 +295,7 @@ Partial Class frmAirlineBilling
         Me.lblTicketCharges.AutoSize = False
         Me.lblTicketCharges.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTicketCharges.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblTicketCharges.Location = New System.Drawing.Point(205, 55)
+        Me.lblTicketCharges.Location = New System.Drawing.Point(205, 45)
         Me.lblTicketCharges.Name = "lblTicketCharges"
         Me.lblTicketCharges.Size = New System.Drawing.Size(180, 28)
         Me.lblTicketCharges.TabIndex = 20
@@ -306,7 +306,7 @@ Partial Class frmAirlineBilling
         Me.lblAdditionalChargesText.AutoSize = False
         Me.lblAdditionalChargesText.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblAdditionalChargesText.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblAdditionalChargesText.Location = New System.Drawing.Point(20, 105)
+        Me.lblAdditionalChargesText.Location = New System.Drawing.Point(20, 90)
         Me.lblAdditionalChargesText.Name = "lblAdditionalChargesText"
         Me.lblAdditionalChargesText.Size = New System.Drawing.Size(190, 28)
         Me.lblAdditionalChargesText.TabIndex = 21
@@ -316,7 +316,7 @@ Partial Class frmAirlineBilling
         Me.lblAdditionalCharges.AutoSize = False
         Me.lblAdditionalCharges.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblAdditionalCharges.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblAdditionalCharges.Location = New System.Drawing.Point(205, 105)
+        Me.lblAdditionalCharges.Location = New System.Drawing.Point(205, 90)
         Me.lblAdditionalCharges.Name = "lblAdditionalCharges"
         Me.lblAdditionalCharges.Size = New System.Drawing.Size(180, 28)
         Me.lblAdditionalCharges.TabIndex = 22
@@ -327,7 +327,7 @@ Partial Class frmAirlineBilling
         Me.lblSubtotalText.AutoSize = False
         Me.lblSubtotalText.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSubtotalText.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblSubtotalText.Location = New System.Drawing.Point(20, 155)
+        Me.lblSubtotalText.Location = New System.Drawing.Point(20, 135)
         Me.lblSubtotalText.Name = "lblSubtotalText"
         Me.lblSubtotalText.Size = New System.Drawing.Size(190, 28)
         Me.lblSubtotalText.TabIndex = 23
@@ -337,7 +337,7 @@ Partial Class frmAirlineBilling
         Me.lblSubtotal.AutoSize = False
         Me.lblSubtotal.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSubtotal.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblSubtotal.Location = New System.Drawing.Point(205, 155)
+        Me.lblSubtotal.Location = New System.Drawing.Point(205, 135)
         Me.lblSubtotal.Name = "lblSubtotal"
         Me.lblSubtotal.Size = New System.Drawing.Size(180, 28)
         Me.lblSubtotal.TabIndex = 24
@@ -348,7 +348,7 @@ Partial Class frmAirlineBilling
         Me.lblVatText.AutoSize = False
         Me.lblVatText.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblVatText.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblVatText.Location = New System.Drawing.Point(20, 205)
+        Me.lblVatText.Location = New System.Drawing.Point(20, 180)
         Me.lblVatText.Name = "lblVatText"
         Me.lblVatText.Size = New System.Drawing.Size(190, 28)
         Me.lblVatText.TabIndex = 25
@@ -358,7 +358,7 @@ Partial Class frmAirlineBilling
         Me.lblVat.AutoSize = False
         Me.lblVat.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblVat.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
-        Me.lblVat.Location = New System.Drawing.Point(205, 205)
+        Me.lblVat.Location = New System.Drawing.Point(205, 180)
         Me.lblVat.Name = "lblVat"
         Me.lblVat.Size = New System.Drawing.Size(180, 28)
         Me.lblVat.TabIndex = 26
@@ -369,7 +369,7 @@ Partial Class frmAirlineBilling
         Me.lblFinalBillText.AutoSize = False
         Me.lblFinalBillText.Font = New System.Drawing.Font("Segoe UI", 13!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblFinalBillText.ForeColor = System.Drawing.Color.FromArgb(15, 42, 68)
-        Me.lblFinalBillText.Location = New System.Drawing.Point(20, 268)
+        Me.lblFinalBillText.Location = New System.Drawing.Point(20, 232)
         Me.lblFinalBillText.Name = "lblFinalBillText"
         Me.lblFinalBillText.Size = New System.Drawing.Size(190, 35)
         Me.lblFinalBillText.TabIndex = 27
@@ -380,7 +380,7 @@ Partial Class frmAirlineBilling
         Me.lblFinalBill.AutoSize = False
         Me.lblFinalBill.Font = New System.Drawing.Font("Segoe UI", 13!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblFinalBill.ForeColor = System.Drawing.Color.FromArgb(230, 110, 0)
-        Me.lblFinalBill.Location = New System.Drawing.Point(205, 268)
+        Me.lblFinalBill.Location = New System.Drawing.Point(205, 232)
         Me.lblFinalBill.Name = "lblFinalBill"
         Me.lblFinalBill.Size = New System.Drawing.Size(180, 35)
         Me.lblFinalBill.TabIndex = 28
@@ -391,7 +391,7 @@ Partial Class frmAirlineBilling
         Me.lblPassengerSummary.AutoSize = False
         Me.lblPassengerSummary.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPassengerSummary.ForeColor = System.Drawing.Color.FromArgb(108, 117, 125)
-        Me.lblPassengerSummary.Location = New System.Drawing.Point(20, 330)
+        Me.lblPassengerSummary.Location = New System.Drawing.Point(20, 290)
         Me.lblPassengerSummary.Name = "lblPassengerSummary"
         Me.lblPassengerSummary.Size = New System.Drawing.Size(370, 60)
         Me.lblPassengerSummary.TabIndex = 29
@@ -402,7 +402,7 @@ Partial Class frmAirlineBilling
         Me.lblCategory.AutoSize = False
         Me.lblCategory.Font = New System.Drawing.Font("Segoe UI", 12!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblCategory.ForeColor = System.Drawing.Color.FromArgb(25, 135, 84)
-        Me.lblCategory.Location = New System.Drawing.Point(20, 405)
+        Me.lblCategory.Location = New System.Drawing.Point(20, 355)
         Me.lblCategory.Name = "lblCategory"
         Me.lblCategory.Size = New System.Drawing.Size(370, 60)
         Me.lblCategory.TabIndex = 30
@@ -413,9 +413,9 @@ Partial Class frmAirlineBilling
         Me.btnCalculateBill.BackColor = System.Drawing.Color.FromArgb(2, 119, 182)
         Me.btnCalculateBill.Font = New System.Drawing.Font("Segoe UI", 11!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnCalculateBill.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255)
-        Me.btnCalculateBill.Location = New System.Drawing.Point(30, 660)
+        Me.btnCalculateBill.Location = New System.Drawing.Point(30, 590)
         Me.btnCalculateBill.Name = "btnCalculateBill"
-        Me.btnCalculateBill.Size = New System.Drawing.Size(200, 48)
+        Me.btnCalculateBill.Size = New System.Drawing.Size(200, 45)
         Me.btnCalculateBill.TabIndex = 31
         Me.btnCalculateBill.Text = "Calculate Bill"
         Me.btnCalculateBill.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -428,9 +428,9 @@ Partial Class frmAirlineBilling
         Me.btnClear.BackColor = System.Drawing.Color.FromArgb(90, 105, 120)
         Me.btnClear.Font = New System.Drawing.Font("Segoe UI", 11!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnClear.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255)
-        Me.btnClear.Location = New System.Drawing.Point(250, 660)
+        Me.btnClear.Location = New System.Drawing.Point(250, 590)
         Me.btnClear.Name = "btnClear"
-        Me.btnClear.Size = New System.Drawing.Size(200, 48)
+        Me.btnClear.Size = New System.Drawing.Size(200, 45)
         Me.btnClear.TabIndex = 32
         Me.btnClear.Text = "Clear"
         Me.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -443,9 +443,9 @@ Partial Class frmAirlineBilling
         Me.btnBack.BackColor = System.Drawing.Color.FromArgb(15, 42, 68)
         Me.btnBack.Font = New System.Drawing.Font("Segoe UI", 11!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnBack.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255)
-        Me.btnBack.Location = New System.Drawing.Point(690, 660)
+        Me.btnBack.Location = New System.Drawing.Point(690, 590)
         Me.btnBack.Name = "btnBack"
-        Me.btnBack.Size = New System.Drawing.Size(200, 48)
+        Me.btnBack.Size = New System.Drawing.Size(200, 45)
         Me.btnBack.TabIndex = 33
         Me.btnBack.Text = "Back to Dashboard"
         Me.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -461,7 +461,7 @@ Partial Class frmAirlineBilling
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(244, 247, 250)
-        Me.ClientSize = New System.Drawing.Size(920, 740)
+        Me.ClientSize = New System.Drawing.Size(920, 650)
         Me.Controls.Add(Me.pnlHeader)
         Me.Controls.Add(Me.pnlAccent)
         Me.Controls.Add(Me.grpPassenger)
