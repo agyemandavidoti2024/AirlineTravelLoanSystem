@@ -461,6 +461,8 @@ Partial Class frmAirlineBilling
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(244, 247, 250)
+        Me.BackgroundImage = Global.AirlineTravelLoanSystem.My.Resources.bg_billing
+        Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.ClientSize = New System.Drawing.Size(920, 650)
         Me.Controls.Add(Me.pnlHeader)
         Me.Controls.Add(Me.pnlAccent)
