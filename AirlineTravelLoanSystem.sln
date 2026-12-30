@@ -2,7 +2,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AirlineTravelLoanSystem", "AirlineTravelLoanSystem\AirlineTravelLoanSystem.vbproj", "{B7E3A2C4-5D6F-4A8B-9C1D-2E3F4A5B6C7D}"
+Project("{778DAE3C-4631-46EA-AA77-85C1314464D9}") = "AirlineTravelLoanSystem", "AirlineTravelLoanSystem\AirlineTravelLoanSystem.vbproj", "{B7E3A2C4-5D6F-4A8B-9C1D-2E3F4A5B6C7D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
