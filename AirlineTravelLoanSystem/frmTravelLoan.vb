@@ -26,6 +26,10 @@ Public Class frmTravelLoan
     Private Const AnnualInterestRate As Decimal = 0.14D
     Private Const NumberOfPayments As Integer = 24
 
+    Private Sub frmTravelLoan_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        txtApplicantName.Focus()
+    End Sub
+
     Private Sub btnCheckEligibility_Click(sender As Object, e As EventArgs) Handles btnCheckEligibility.Click
         ' 1. Validate the applicant name.
         Dim applicantName As String = txtApplicantName.Text.Trim()
@@ -107,6 +111,9 @@ Public Class frmTravelLoan
         ' 4. Display the monthly and total repayment.
         lblMonthlyRepayment.Text = FormatMoney(monthlyRepayment)
         lblTotalRepayment.Text = FormatMoney(totalRepayment)
+        lblApplicantSummary.Text = "Applicant: " & txtApplicantName.Text.Trim() &
+                                   "  |  Loan: " & FormatMoney(loanAmount) &
+                                   vbCrLf & "14% annual interest, 24 monthly payments"
     End Sub
 
     ' An applicant is eligible only when BOTH conditions are met:

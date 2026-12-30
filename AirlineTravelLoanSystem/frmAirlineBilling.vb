@@ -32,6 +32,10 @@ Public Class frmAirlineBilling
     Private Const VatRate As Decimal = 0.15D
     Private Const PremiumLimit As Decimal = 10000D
 
+    Private Sub frmAirlineBilling_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        txtPassengerName.Focus()
+    End Sub
+
     Private Sub btnCalculateBill_Click(sender As Object, e As EventArgs) Handles btnCalculateBill.Click
         ' 1. Validate the passenger name.
         Dim passengerName As String = txtPassengerName.Text.Trim()
@@ -71,14 +75,24 @@ Public Class frmAirlineBilling
 
         ' 4. Add up the additional services the passenger selected.
         Dim servicePerPassenger As Decimal = 0D
+        Dim selectedServices As String = ""
         If chkExtraBaggage.Checked Then
             servicePerPassenger += ExtraBaggageCharge
+            selectedServices &= "Extra Baggage, "
         End If
         If chkInFlightMeal.Checked Then
             servicePerPassenger += InFlightMealCharge
+            selectedServices &= "In-flight Meal, "
         End If
         If chkPriorityBoarding.Checked Then
             servicePerPassenger += PriorityBoardingCharge
+            selectedServices &= "Priority Boarding, "
+        End If
+        If selectedServices = "" Then
+            selectedServices = "None"
+        Else
+            ' Remove the trailing comma and space.
+            selectedServices = selectedServices.TrimEnd(","c, " "c)
         End If
 
         ' 5. Apply the business logic from the question.
@@ -96,7 +110,8 @@ Public Class frmAirlineBilling
         lblFinalBill.Text = FormatMoney(finalBill)
         lblPassengerSummary.Text = "Passenger: " & passengerName &
                                    "  |  " & travelClass &
-                                   "  |  Passengers: " & numberOfPassengers.ToString()
+                                   "  |  Passengers: " & numberOfPassengers.ToString() &
+                                   vbCrLf & "Services: " & selectedServices
 
         ' 7. A final bill above GH₵10,000 is a premium booking.
         If finalBill > PremiumLimit Then

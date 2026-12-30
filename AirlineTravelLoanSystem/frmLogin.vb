@@ -20,6 +20,11 @@ Public Class frmLogin
     Private Const CorrectUsername As String = "airlineadmin"
     Private Const CorrectPassword As String = "travel300"
 
+    Private Sub frmLogin_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ' Put the cursor in the username box, ready for typing.
+        txtUsername.Focus()
+    End Sub
+
     Private Sub btnLogin_Click(sender As Object, e As EventArgs) Handles btnLogin.Click
         ' Remove any spaces the user may have typed by mistake.
         Dim username As String = txtUsername.Text.Trim()

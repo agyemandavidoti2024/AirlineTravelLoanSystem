@@ -64,6 +64,7 @@ UEB3219224_AgyemanDavidOti_Level300_Project/
 |-- AirlineTravelLoanSystem.sln          <- open this in Visual Studio
 |-- README.md
 |-- VIVA_GUIDE.md                        <- how to explain the project
+|-- SYSTEM_CHECK.md                      <- requirement-by-requirement audit
 `-- AirlineTravelLoanSystem/
     |-- AirlineTravelLoanSystem.vbproj
     |-- Program.vb                       <- starts the app at the Login form
@@ -74,10 +75,16 @@ UEB3219224_AgyemanDavidOti_Level300_Project/
     `-- My Project/AssemblyInfo.vb
 ```
 
+> **Note:** When opening the project, Visual Studio may show
+> "This project was downloaded from the web". That is Visual Studio's
+> normal security check for downloaded or pendrive projects, not an
+> error. Click **Trust and Continue**.
+
 ## Submission checklist
 
 - [ ] Run the project in Visual Studio once (F5) and test the cases above.
-- [ ] Commit and push the project to GitHub.
+- [x] Commit and push the project to GitHub:
+      https://github.com/agyemandavidoti2024/AirlineTravelLoanSystem
 - [ ] Copy the complete folder
       `UEB3219224_AgyemanDavidOti_Level300_Project` onto a labelled pendrive.
 - [ ] Submit before the deadline: **11 January 2027** (as printed on the

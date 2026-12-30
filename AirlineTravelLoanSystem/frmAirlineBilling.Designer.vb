@@ -27,6 +27,7 @@ Partial Class frmAirlineBilling
         Me.pnlHeader = New System.Windows.Forms.Panel()
         Me.lblTitle = New System.Windows.Forms.Label()
         Me.lblSubtitle = New System.Windows.Forms.Label()
+        Me.pnlAccent = New System.Windows.Forms.Panel()
         Me.grpPassenger = New System.Windows.Forms.GroupBox()
         Me.lblPassengerName = New System.Windows.Forms.Label()
         Me.txtPassengerName = New System.Windows.Forms.TextBox()
@@ -58,6 +59,7 @@ Partial Class frmAirlineBilling
         Me.btnClear = New System.Windows.Forms.Button()
         Me.btnBack = New System.Windows.Forms.Button()
         Me.pnlHeader.SuspendLayout()
+        Me.pnlAccent.SuspendLayout()
         Me.grpPassenger.SuspendLayout()
         Me.grpBillSummary.SuspendLayout()
         Me.SuspendLayout()
@@ -93,6 +95,15 @@ Partial Class frmAirlineBilling
         Me.lblSubtitle.Size = New System.Drawing.Size(850, 28)
         Me.lblSubtitle.TabIndex = 2
         Me.lblSubtitle.Text = "Calculate passenger ticket bills including 15% VAT"
+        ' pnlAccent
+        '
+        Me.pnlAccent.BackColor = System.Drawing.Color.FromArgb(230, 110, 0)
+        Me.pnlAccent.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.pnlAccent.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
+        Me.pnlAccent.Location = New System.Drawing.Point(0, 105)
+        Me.pnlAccent.Name = "pnlAccent"
+        Me.pnlAccent.Size = New System.Drawing.Size(920, 6)
+        Me.pnlAccent.TabIndex = 3
         ' grpPassenger
         '
         Me.grpPassenger.Controls.Add(Me.lblPassengerName)
@@ -114,7 +125,7 @@ Partial Class frmAirlineBilling
         Me.grpPassenger.Location = New System.Drawing.Point(30, 135)
         Me.grpPassenger.Name = "grpPassenger"
         Me.grpPassenger.Size = New System.Drawing.Size(420, 500)
-        Me.grpPassenger.TabIndex = 3
+        Me.grpPassenger.TabIndex = 4
         Me.grpPassenger.Text = "Passenger Details"
         ' lblPassengerName
         '
@@ -124,7 +135,7 @@ Partial Class frmAirlineBilling
         Me.lblPassengerName.Location = New System.Drawing.Point(20, 38)
         Me.lblPassengerName.Name = "lblPassengerName"
         Me.lblPassengerName.Size = New System.Drawing.Size(375, 25)
-        Me.lblPassengerName.TabIndex = 4
+        Me.lblPassengerName.TabIndex = 5
         Me.lblPassengerName.Text = "Passenger Name:"
         ' txtPassengerName
         '
@@ -133,7 +144,7 @@ Partial Class frmAirlineBilling
         Me.txtPassengerName.Location = New System.Drawing.Point(20, 65)
         Me.txtPassengerName.Name = "txtPassengerName"
         Me.txtPassengerName.Size = New System.Drawing.Size(375, 30)
-        Me.txtPassengerName.TabIndex = 5
+        Me.txtPassengerName.TabIndex = 6
         Me.txtPassengerName.Text = ""
         Me.txtPassengerName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         ' lblTravelClass
@@ -144,7 +155,7 @@ Partial Class frmAirlineBilling
         Me.lblTravelClass.Location = New System.Drawing.Point(20, 112)
         Me.lblTravelClass.Name = "lblTravelClass"
         Me.lblTravelClass.Size = New System.Drawing.Size(375, 25)
-        Me.lblTravelClass.TabIndex = 6
+        Me.lblTravelClass.TabIndex = 7
         Me.lblTravelClass.Text = "Travel Class:"
         ' rdoEconomy
         '
@@ -154,7 +165,7 @@ Partial Class frmAirlineBilling
         Me.rdoEconomy.Location = New System.Drawing.Point(20, 142)
         Me.rdoEconomy.Name = "rdoEconomy"
         Me.rdoEconomy.Size = New System.Drawing.Size(375, 28)
-        Me.rdoEconomy.TabIndex = 7
+        Me.rdoEconomy.TabIndex = 8
         Me.rdoEconomy.Text = "Economy Class - GH₵500 per passenger"
         Me.rdoEconomy.Checked = True
         ' rdoBusiness
@@ -165,7 +176,7 @@ Partial Class frmAirlineBilling
         Me.rdoBusiness.Location = New System.Drawing.Point(20, 175)
         Me.rdoBusiness.Name = "rdoBusiness"
         Me.rdoBusiness.Size = New System.Drawing.Size(375, 28)
-        Me.rdoBusiness.TabIndex = 8
+        Me.rdoBusiness.TabIndex = 9
         Me.rdoBusiness.Text = "Business Class - GH₵900 per passenger"
         ' rdoFirst
         '
@@ -175,7 +186,7 @@ Partial Class frmAirlineBilling
         Me.rdoFirst.Location = New System.Drawing.Point(20, 208)
         Me.rdoFirst.Name = "rdoFirst"
         Me.rdoFirst.Size = New System.Drawing.Size(375, 28)
-        Me.rdoFirst.TabIndex = 9
+        Me.rdoFirst.TabIndex = 10
         Me.rdoFirst.Text = "First Class - GH₵1,500 per passenger"
         ' lblPassengers
         '
@@ -185,7 +196,7 @@ Partial Class frmAirlineBilling
         Me.lblPassengers.Location = New System.Drawing.Point(20, 252)
         Me.lblPassengers.Name = "lblPassengers"
         Me.lblPassengers.Size = New System.Drawing.Size(375, 25)
-        Me.lblPassengers.TabIndex = 10
+        Me.lblPassengers.TabIndex = 11
         Me.lblPassengers.Text = "Number of Passengers:"
         ' txtPassengers
         '
@@ -194,7 +205,7 @@ Partial Class frmAirlineBilling
         Me.txtPassengers.Location = New System.Drawing.Point(20, 280)
         Me.txtPassengers.Name = "txtPassengers"
         Me.txtPassengers.Size = New System.Drawing.Size(375, 30)
-        Me.txtPassengers.TabIndex = 11
+        Me.txtPassengers.TabIndex = 12
         Me.txtPassengers.Text = ""
         Me.txtPassengers.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         ' lblServices
@@ -205,7 +216,7 @@ Partial Class frmAirlineBilling
         Me.lblServices.Location = New System.Drawing.Point(20, 328)
         Me.lblServices.Name = "lblServices"
         Me.lblServices.Size = New System.Drawing.Size(375, 25)
-        Me.lblServices.TabIndex = 12
+        Me.lblServices.TabIndex = 13
         Me.lblServices.Text = "Additional Services (optional):"
         ' chkExtraBaggage
         '
@@ -215,7 +226,7 @@ Partial Class frmAirlineBilling
         Me.chkExtraBaggage.Location = New System.Drawing.Point(20, 358)
         Me.chkExtraBaggage.Name = "chkExtraBaggage"
         Me.chkExtraBaggage.Size = New System.Drawing.Size(375, 28)
-        Me.chkExtraBaggage.TabIndex = 13
+        Me.chkExtraBaggage.TabIndex = 14
         Me.chkExtraBaggage.Text = "Extra Baggage - GH₵100"
         ' chkInFlightMeal
         '
@@ -225,7 +236,7 @@ Partial Class frmAirlineBilling
         Me.chkInFlightMeal.Location = New System.Drawing.Point(20, 390)
         Me.chkInFlightMeal.Name = "chkInFlightMeal"
         Me.chkInFlightMeal.Size = New System.Drawing.Size(375, 28)
-        Me.chkInFlightMeal.TabIndex = 14
+        Me.chkInFlightMeal.TabIndex = 15
         Me.chkInFlightMeal.Text = "In-flight Meal - GH₵80"
         ' chkPriorityBoarding
         '
@@ -235,7 +246,7 @@ Partial Class frmAirlineBilling
         Me.chkPriorityBoarding.Location = New System.Drawing.Point(20, 422)
         Me.chkPriorityBoarding.Name = "chkPriorityBoarding"
         Me.chkPriorityBoarding.Size = New System.Drawing.Size(375, 28)
-        Me.chkPriorityBoarding.TabIndex = 15
+        Me.chkPriorityBoarding.TabIndex = 16
         Me.chkPriorityBoarding.Text = "Priority Boarding - GH₵120"
         ' lblServiceNote
         '
@@ -245,7 +256,7 @@ Partial Class frmAirlineBilling
         Me.lblServiceNote.Location = New System.Drawing.Point(20, 458)
         Me.lblServiceNote.Name = "lblServiceNote"
         Me.lblServiceNote.Size = New System.Drawing.Size(375, 25)
-        Me.lblServiceNote.TabIndex = 16
+        Me.lblServiceNote.TabIndex = 17
         Me.lblServiceNote.Text = "Additional services are charged per passenger."
         ' grpBillSummary
         '
@@ -261,13 +272,13 @@ Partial Class frmAirlineBilling
         Me.grpBillSummary.Controls.Add(Me.lblFinalBill)
         Me.grpBillSummary.Controls.Add(Me.lblPassengerSummary)
         Me.grpBillSummary.Controls.Add(Me.lblCategory)
-        Me.grpBillSummary.BackColor = System.Drawing.Color.FromArgb(255, 255, 255)
+        Me.grpBillSummary.BackColor = System.Drawing.Color.FromArgb(232, 242, 250)
         Me.grpBillSummary.Font = New System.Drawing.Font("Segoe UI", 11!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.grpBillSummary.ForeColor = System.Drawing.Color.FromArgb(15, 42, 68)
         Me.grpBillSummary.Location = New System.Drawing.Point(480, 135)
         Me.grpBillSummary.Name = "grpBillSummary"
         Me.grpBillSummary.Size = New System.Drawing.Size(410, 500)
-        Me.grpBillSummary.TabIndex = 17
+        Me.grpBillSummary.TabIndex = 18
         Me.grpBillSummary.Text = "Bill Summary"
         ' lblTicketChargesText
         '
@@ -277,7 +288,7 @@ Partial Class frmAirlineBilling
         Me.lblTicketChargesText.Location = New System.Drawing.Point(20, 55)
         Me.lblTicketChargesText.Name = "lblTicketChargesText"
         Me.lblTicketChargesText.Size = New System.Drawing.Size(190, 28)
-        Me.lblTicketChargesText.TabIndex = 18
+        Me.lblTicketChargesText.TabIndex = 19
         Me.lblTicketChargesText.Text = "Ticket Charges:"
         ' lblTicketCharges
         '
@@ -287,7 +298,7 @@ Partial Class frmAirlineBilling
         Me.lblTicketCharges.Location = New System.Drawing.Point(205, 55)
         Me.lblTicketCharges.Name = "lblTicketCharges"
         Me.lblTicketCharges.Size = New System.Drawing.Size(180, 28)
-        Me.lblTicketCharges.TabIndex = 19
+        Me.lblTicketCharges.TabIndex = 20
         Me.lblTicketCharges.Text = "GH₵0.00"
         Me.lblTicketCharges.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         ' lblAdditionalChargesText
@@ -298,7 +309,7 @@ Partial Class frmAirlineBilling
         Me.lblAdditionalChargesText.Location = New System.Drawing.Point(20, 105)
         Me.lblAdditionalChargesText.Name = "lblAdditionalChargesText"
         Me.lblAdditionalChargesText.Size = New System.Drawing.Size(190, 28)
-        Me.lblAdditionalChargesText.TabIndex = 20
+        Me.lblAdditionalChargesText.TabIndex = 21
         Me.lblAdditionalChargesText.Text = "Additional Services:"
         ' lblAdditionalCharges
         '
@@ -308,7 +319,7 @@ Partial Class frmAirlineBilling
         Me.lblAdditionalCharges.Location = New System.Drawing.Point(205, 105)
         Me.lblAdditionalCharges.Name = "lblAdditionalCharges"
         Me.lblAdditionalCharges.Size = New System.Drawing.Size(180, 28)
-        Me.lblAdditionalCharges.TabIndex = 21
+        Me.lblAdditionalCharges.TabIndex = 22
         Me.lblAdditionalCharges.Text = "GH₵0.00"
         Me.lblAdditionalCharges.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         ' lblSubtotalText
@@ -319,7 +330,7 @@ Partial Class frmAirlineBilling
         Me.lblSubtotalText.Location = New System.Drawing.Point(20, 155)
         Me.lblSubtotalText.Name = "lblSubtotalText"
         Me.lblSubtotalText.Size = New System.Drawing.Size(190, 28)
-        Me.lblSubtotalText.TabIndex = 22
+        Me.lblSubtotalText.TabIndex = 23
         Me.lblSubtotalText.Text = "Subtotal:"
         ' lblSubtotal
         '
@@ -329,7 +340,7 @@ Partial Class frmAirlineBilling
         Me.lblSubtotal.Location = New System.Drawing.Point(205, 155)
         Me.lblSubtotal.Name = "lblSubtotal"
         Me.lblSubtotal.Size = New System.Drawing.Size(180, 28)
-        Me.lblSubtotal.TabIndex = 23
+        Me.lblSubtotal.TabIndex = 24
         Me.lblSubtotal.Text = "GH₵0.00"
         Me.lblSubtotal.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         ' lblVatText
@@ -340,7 +351,7 @@ Partial Class frmAirlineBilling
         Me.lblVatText.Location = New System.Drawing.Point(20, 205)
         Me.lblVatText.Name = "lblVatText"
         Me.lblVatText.Size = New System.Drawing.Size(190, 28)
-        Me.lblVatText.TabIndex = 24
+        Me.lblVatText.TabIndex = 25
         Me.lblVatText.Text = "VAT (15%):"
         ' lblVat
         '
@@ -350,7 +361,7 @@ Partial Class frmAirlineBilling
         Me.lblVat.Location = New System.Drawing.Point(205, 205)
         Me.lblVat.Name = "lblVat"
         Me.lblVat.Size = New System.Drawing.Size(180, 28)
-        Me.lblVat.TabIndex = 25
+        Me.lblVat.TabIndex = 26
         Me.lblVat.Text = "GH₵0.00"
         Me.lblVat.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         ' lblFinalBillText
@@ -361,17 +372,18 @@ Partial Class frmAirlineBilling
         Me.lblFinalBillText.Location = New System.Drawing.Point(20, 268)
         Me.lblFinalBillText.Name = "lblFinalBillText"
         Me.lblFinalBillText.Size = New System.Drawing.Size(190, 35)
-        Me.lblFinalBillText.TabIndex = 26
+        Me.lblFinalBillText.TabIndex = 27
         Me.lblFinalBillText.Text = "Final Bill:"
         ' lblFinalBill
         '
+        Me.lblFinalBill.BackColor = System.Drawing.Color.FromArgb(255, 255, 255)
         Me.lblFinalBill.AutoSize = False
         Me.lblFinalBill.Font = New System.Drawing.Font("Segoe UI", 13!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblFinalBill.ForeColor = System.Drawing.Color.FromArgb(230, 110, 0)
         Me.lblFinalBill.Location = New System.Drawing.Point(205, 268)
         Me.lblFinalBill.Name = "lblFinalBill"
         Me.lblFinalBill.Size = New System.Drawing.Size(180, 35)
-        Me.lblFinalBill.TabIndex = 27
+        Me.lblFinalBill.TabIndex = 28
         Me.lblFinalBill.Text = "GH₵0.00"
         Me.lblFinalBill.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         ' lblPassengerSummary
@@ -382,17 +394,18 @@ Partial Class frmAirlineBilling
         Me.lblPassengerSummary.Location = New System.Drawing.Point(20, 330)
         Me.lblPassengerSummary.Name = "lblPassengerSummary"
         Me.lblPassengerSummary.Size = New System.Drawing.Size(370, 60)
-        Me.lblPassengerSummary.TabIndex = 28
+        Me.lblPassengerSummary.TabIndex = 29
         Me.lblPassengerSummary.Text = ""
         ' lblCategory
         '
+        Me.lblCategory.BackColor = System.Drawing.Color.FromArgb(255, 255, 255)
         Me.lblCategory.AutoSize = False
         Me.lblCategory.Font = New System.Drawing.Font("Segoe UI", 12!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblCategory.ForeColor = System.Drawing.Color.FromArgb(25, 135, 84)
         Me.lblCategory.Location = New System.Drawing.Point(20, 405)
         Me.lblCategory.Name = "lblCategory"
         Me.lblCategory.Size = New System.Drawing.Size(370, 60)
-        Me.lblCategory.TabIndex = 29
+        Me.lblCategory.TabIndex = 30
         Me.lblCategory.Text = ""
         Me.lblCategory.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         ' btnCalculateBill
@@ -403,10 +416,11 @@ Partial Class frmAirlineBilling
         Me.btnCalculateBill.Location = New System.Drawing.Point(30, 660)
         Me.btnCalculateBill.Name = "btnCalculateBill"
         Me.btnCalculateBill.Size = New System.Drawing.Size(200, 48)
-        Me.btnCalculateBill.TabIndex = 30
+        Me.btnCalculateBill.TabIndex = 31
         Me.btnCalculateBill.Text = "Calculate Bill"
         Me.btnCalculateBill.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnCalculateBill.FlatAppearance.BorderSize = 0
+        Me.btnCalculateBill.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(3, 140, 210)
         Me.btnCalculateBill.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnCalculateBill.UseVisualStyleBackColor = False
         ' btnClear
@@ -417,10 +431,11 @@ Partial Class frmAirlineBilling
         Me.btnClear.Location = New System.Drawing.Point(250, 660)
         Me.btnClear.Name = "btnClear"
         Me.btnClear.Size = New System.Drawing.Size(200, 48)
-        Me.btnClear.TabIndex = 31
+        Me.btnClear.TabIndex = 32
         Me.btnClear.Text = "Clear"
         Me.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnClear.FlatAppearance.BorderSize = 0
+        Me.btnClear.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(3, 140, 210)
         Me.btnClear.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnClear.UseVisualStyleBackColor = False
         ' btnBack
@@ -431,21 +446,24 @@ Partial Class frmAirlineBilling
         Me.btnBack.Location = New System.Drawing.Point(690, 660)
         Me.btnBack.Name = "btnBack"
         Me.btnBack.Size = New System.Drawing.Size(200, 48)
-        Me.btnBack.TabIndex = 32
+        Me.btnBack.TabIndex = 33
         Me.btnBack.Text = "Back to Dashboard"
         Me.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnBack.FlatAppearance.BorderSize = 0
+        Me.btnBack.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(3, 140, 210)
         Me.btnBack.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnBack.UseVisualStyleBackColor = False
         '
         ' frmAirlineBilling
         '
         Me.AcceptButton = Me.btnCalculateBill
+        Me.CancelButton = Me.btnBack
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(244, 247, 250)
         Me.ClientSize = New System.Drawing.Size(920, 740)
         Me.Controls.Add(Me.pnlHeader)
+        Me.Controls.Add(Me.pnlAccent)
         Me.Controls.Add(Me.grpPassenger)
         Me.Controls.Add(Me.grpBillSummary)
         Me.Controls.Add(Me.btnCalculateBill)
@@ -458,6 +476,7 @@ Partial Class frmAirlineBilling
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Airline Ticket Billing"
         Me.pnlHeader.ResumeLayout(False)
+        Me.pnlAccent.ResumeLayout(False)
         Me.grpPassenger.ResumeLayout(False)
         Me.grpBillSummary.ResumeLayout(False)
         Me.ResumeLayout(False)
@@ -467,6 +486,7 @@ Partial Class frmAirlineBilling
     Friend WithEvents pnlHeader As System.Windows.Forms.Panel
     Friend WithEvents lblTitle As System.Windows.Forms.Label
     Friend WithEvents lblSubtitle As System.Windows.Forms.Label
+    Friend WithEvents pnlAccent As System.Windows.Forms.Panel
     Friend WithEvents grpPassenger As System.Windows.Forms.GroupBox
     Friend WithEvents lblPassengerName As System.Windows.Forms.Label
     Friend WithEvents txtPassengerName As System.Windows.Forms.TextBox

@@ -27,6 +27,7 @@ Partial Class frmTravelLoan
         Me.pnlHeader = New System.Windows.Forms.Panel()
         Me.lblTitle = New System.Windows.Forms.Label()
         Me.lblSubtitle = New System.Windows.Forms.Label()
+        Me.pnlAccent = New System.Windows.Forms.Panel()
         Me.grpApplicant = New System.Windows.Forms.GroupBox()
         Me.lblApplicantName = New System.Windows.Forms.Label()
         Me.txtApplicantName = New System.Windows.Forms.TextBox()
@@ -51,6 +52,7 @@ Partial Class frmTravelLoan
         Me.btnClear = New System.Windows.Forms.Button()
         Me.btnBack = New System.Windows.Forms.Button()
         Me.pnlHeader.SuspendLayout()
+        Me.pnlAccent.SuspendLayout()
         Me.grpApplicant.SuspendLayout()
         Me.grpLoanSummary.SuspendLayout()
         Me.SuspendLayout()
@@ -86,6 +88,15 @@ Partial Class frmTravelLoan
         Me.lblSubtitle.Size = New System.Drawing.Size(850, 28)
         Me.lblSubtitle.TabIndex = 2
         Me.lblSubtitle.Text = "Check eligibility and calculate the monthly repayment"
+        ' pnlAccent
+        '
+        Me.pnlAccent.BackColor = System.Drawing.Color.FromArgb(230, 110, 0)
+        Me.pnlAccent.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.pnlAccent.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
+        Me.pnlAccent.Location = New System.Drawing.Point(0, 105)
+        Me.pnlAccent.Name = "pnlAccent"
+        Me.pnlAccent.Size = New System.Drawing.Size(920, 6)
+        Me.pnlAccent.TabIndex = 3
         ' grpApplicant
         '
         Me.grpApplicant.Controls.Add(Me.lblApplicantName)
@@ -103,7 +114,7 @@ Partial Class frmTravelLoan
         Me.grpApplicant.Location = New System.Drawing.Point(30, 135)
         Me.grpApplicant.Name = "grpApplicant"
         Me.grpApplicant.Size = New System.Drawing.Size(420, 470)
-        Me.grpApplicant.TabIndex = 3
+        Me.grpApplicant.TabIndex = 4
         Me.grpApplicant.Text = "Applicant Details"
         ' lblApplicantName
         '
@@ -113,7 +124,7 @@ Partial Class frmTravelLoan
         Me.lblApplicantName.Location = New System.Drawing.Point(20, 38)
         Me.lblApplicantName.Name = "lblApplicantName"
         Me.lblApplicantName.Size = New System.Drawing.Size(375, 25)
-        Me.lblApplicantName.TabIndex = 4
+        Me.lblApplicantName.TabIndex = 5
         Me.lblApplicantName.Text = "Applicant Name:"
         ' txtApplicantName
         '
@@ -122,7 +133,7 @@ Partial Class frmTravelLoan
         Me.txtApplicantName.Location = New System.Drawing.Point(20, 65)
         Me.txtApplicantName.Name = "txtApplicantName"
         Me.txtApplicantName.Size = New System.Drawing.Size(375, 30)
-        Me.txtApplicantName.TabIndex = 5
+        Me.txtApplicantName.TabIndex = 6
         Me.txtApplicantName.Text = ""
         Me.txtApplicantName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         ' lblMonthlyIncome
@@ -133,7 +144,7 @@ Partial Class frmTravelLoan
         Me.lblMonthlyIncome.Location = New System.Drawing.Point(20, 118)
         Me.lblMonthlyIncome.Name = "lblMonthlyIncome"
         Me.lblMonthlyIncome.Size = New System.Drawing.Size(375, 25)
-        Me.lblMonthlyIncome.TabIndex = 6
+        Me.lblMonthlyIncome.TabIndex = 7
         Me.lblMonthlyIncome.Text = "Monthly Income (GH₵):"
         ' txtMonthlyIncome
         '
@@ -142,7 +153,7 @@ Partial Class frmTravelLoan
         Me.txtMonthlyIncome.Location = New System.Drawing.Point(20, 145)
         Me.txtMonthlyIncome.Name = "txtMonthlyIncome"
         Me.txtMonthlyIncome.Size = New System.Drawing.Size(375, 30)
-        Me.txtMonthlyIncome.TabIndex = 7
+        Me.txtMonthlyIncome.TabIndex = 8
         Me.txtMonthlyIncome.Text = ""
         Me.txtMonthlyIncome.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         ' lblYearsEmployed
@@ -153,7 +164,7 @@ Partial Class frmTravelLoan
         Me.lblYearsEmployed.Location = New System.Drawing.Point(20, 198)
         Me.lblYearsEmployed.Name = "lblYearsEmployed"
         Me.lblYearsEmployed.Size = New System.Drawing.Size(375, 25)
-        Me.lblYearsEmployed.TabIndex = 8
+        Me.lblYearsEmployed.TabIndex = 9
         Me.lblYearsEmployed.Text = "Number of Years Employed:"
         ' txtYearsEmployed
         '
@@ -162,7 +173,7 @@ Partial Class frmTravelLoan
         Me.txtYearsEmployed.Location = New System.Drawing.Point(20, 225)
         Me.txtYearsEmployed.Name = "txtYearsEmployed"
         Me.txtYearsEmployed.Size = New System.Drawing.Size(375, 30)
-        Me.txtYearsEmployed.TabIndex = 9
+        Me.txtYearsEmployed.TabIndex = 10
         Me.txtYearsEmployed.Text = ""
         Me.txtYearsEmployed.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         ' lblLoanAmount
@@ -173,7 +184,7 @@ Partial Class frmTravelLoan
         Me.lblLoanAmount.Location = New System.Drawing.Point(20, 278)
         Me.lblLoanAmount.Name = "lblLoanAmount"
         Me.lblLoanAmount.Size = New System.Drawing.Size(375, 25)
-        Me.lblLoanAmount.TabIndex = 10
+        Me.lblLoanAmount.TabIndex = 11
         Me.lblLoanAmount.Text = "Loan Amount Requested (GH₵):"
         ' txtLoanAmount
         '
@@ -182,7 +193,7 @@ Partial Class frmTravelLoan
         Me.txtLoanAmount.Location = New System.Drawing.Point(20, 305)
         Me.txtLoanAmount.Name = "txtLoanAmount"
         Me.txtLoanAmount.Size = New System.Drawing.Size(375, 30)
-        Me.txtLoanAmount.TabIndex = 11
+        Me.txtLoanAmount.TabIndex = 12
         Me.txtLoanAmount.Text = ""
         Me.txtLoanAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         ' lblLoanTerms
@@ -193,7 +204,7 @@ Partial Class frmTravelLoan
         Me.lblLoanTerms.Location = New System.Drawing.Point(20, 375)
         Me.lblLoanTerms.Name = "lblLoanTerms"
         Me.lblLoanTerms.Size = New System.Drawing.Size(375, 55)
-        Me.lblLoanTerms.TabIndex = 12
+        Me.lblLoanTerms.TabIndex = 13
         Me.lblLoanTerms.Text = "Loan terms: 14% annual interest over 2 years (24 monthly payments)."
         ' grpLoanSummary
         '
@@ -205,13 +216,13 @@ Partial Class frmTravelLoan
         Me.grpLoanSummary.Controls.Add(Me.lblTotalRepayment)
         Me.grpLoanSummary.Controls.Add(Me.lblApplicantSummary)
         Me.grpLoanSummary.Controls.Add(Me.lblLoanMessage)
-        Me.grpLoanSummary.BackColor = System.Drawing.Color.FromArgb(255, 255, 255)
+        Me.grpLoanSummary.BackColor = System.Drawing.Color.FromArgb(232, 242, 250)
         Me.grpLoanSummary.Font = New System.Drawing.Font("Segoe UI", 11!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.grpLoanSummary.ForeColor = System.Drawing.Color.FromArgb(15, 42, 68)
         Me.grpLoanSummary.Location = New System.Drawing.Point(480, 135)
         Me.grpLoanSummary.Name = "grpLoanSummary"
         Me.grpLoanSummary.Size = New System.Drawing.Size(410, 470)
-        Me.grpLoanSummary.TabIndex = 13
+        Me.grpLoanSummary.TabIndex = 14
         Me.grpLoanSummary.Text = "Loan Summary"
         ' lblEligibilityText
         '
@@ -221,7 +232,7 @@ Partial Class frmTravelLoan
         Me.lblEligibilityText.Location = New System.Drawing.Point(20, 55)
         Me.lblEligibilityText.Name = "lblEligibilityText"
         Me.lblEligibilityText.Size = New System.Drawing.Size(190, 28)
-        Me.lblEligibilityText.TabIndex = 14
+        Me.lblEligibilityText.TabIndex = 15
         Me.lblEligibilityText.Text = "Eligibility:"
         ' lblEligibility
         '
@@ -231,7 +242,7 @@ Partial Class frmTravelLoan
         Me.lblEligibility.Location = New System.Drawing.Point(205, 55)
         Me.lblEligibility.Name = "lblEligibility"
         Me.lblEligibility.Size = New System.Drawing.Size(180, 28)
-        Me.lblEligibility.TabIndex = 15
+        Me.lblEligibility.TabIndex = 16
         Me.lblEligibility.Text = "Not checked"
         Me.lblEligibility.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         ' lblMonthlyRepaymentText
@@ -242,7 +253,7 @@ Partial Class frmTravelLoan
         Me.lblMonthlyRepaymentText.Location = New System.Drawing.Point(20, 115)
         Me.lblMonthlyRepaymentText.Name = "lblMonthlyRepaymentText"
         Me.lblMonthlyRepaymentText.Size = New System.Drawing.Size(190, 28)
-        Me.lblMonthlyRepaymentText.TabIndex = 16
+        Me.lblMonthlyRepaymentText.TabIndex = 17
         Me.lblMonthlyRepaymentText.Text = "Monthly Repayment:"
         ' lblMonthlyRepayment
         '
@@ -252,7 +263,7 @@ Partial Class frmTravelLoan
         Me.lblMonthlyRepayment.Location = New System.Drawing.Point(205, 115)
         Me.lblMonthlyRepayment.Name = "lblMonthlyRepayment"
         Me.lblMonthlyRepayment.Size = New System.Drawing.Size(180, 28)
-        Me.lblMonthlyRepayment.TabIndex = 17
+        Me.lblMonthlyRepayment.TabIndex = 18
         Me.lblMonthlyRepayment.Text = "GH₵0.00"
         Me.lblMonthlyRepayment.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         ' lblTotalRepaymentText
@@ -263,7 +274,7 @@ Partial Class frmTravelLoan
         Me.lblTotalRepaymentText.Location = New System.Drawing.Point(20, 175)
         Me.lblTotalRepaymentText.Name = "lblTotalRepaymentText"
         Me.lblTotalRepaymentText.Size = New System.Drawing.Size(190, 28)
-        Me.lblTotalRepaymentText.TabIndex = 18
+        Me.lblTotalRepaymentText.TabIndex = 19
         Me.lblTotalRepaymentText.Text = "Total Repayment:"
         ' lblTotalRepayment
         '
@@ -273,7 +284,7 @@ Partial Class frmTravelLoan
         Me.lblTotalRepayment.Location = New System.Drawing.Point(205, 175)
         Me.lblTotalRepayment.Name = "lblTotalRepayment"
         Me.lblTotalRepayment.Size = New System.Drawing.Size(180, 28)
-        Me.lblTotalRepayment.TabIndex = 19
+        Me.lblTotalRepayment.TabIndex = 20
         Me.lblTotalRepayment.Text = "GH₵0.00"
         Me.lblTotalRepayment.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         ' lblApplicantSummary
@@ -284,17 +295,18 @@ Partial Class frmTravelLoan
         Me.lblApplicantSummary.Location = New System.Drawing.Point(20, 240)
         Me.lblApplicantSummary.Name = "lblApplicantSummary"
         Me.lblApplicantSummary.Size = New System.Drawing.Size(370, 60)
-        Me.lblApplicantSummary.TabIndex = 20
+        Me.lblApplicantSummary.TabIndex = 21
         Me.lblApplicantSummary.Text = ""
         ' lblLoanMessage
         '
+        Me.lblLoanMessage.BackColor = System.Drawing.Color.FromArgb(255, 255, 255)
         Me.lblLoanMessage.AutoSize = False
         Me.lblLoanMessage.Font = New System.Drawing.Font("Segoe UI", 12!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblLoanMessage.ForeColor = System.Drawing.Color.FromArgb(33, 37, 41)
         Me.lblLoanMessage.Location = New System.Drawing.Point(20, 320)
         Me.lblLoanMessage.Name = "lblLoanMessage"
         Me.lblLoanMessage.Size = New System.Drawing.Size(370, 70)
-        Me.lblLoanMessage.TabIndex = 21
+        Me.lblLoanMessage.TabIndex = 22
         Me.lblLoanMessage.Text = ""
         Me.lblLoanMessage.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         ' btnCheckEligibility
@@ -305,10 +317,11 @@ Partial Class frmTravelLoan
         Me.btnCheckEligibility.Location = New System.Drawing.Point(30, 630)
         Me.btnCheckEligibility.Name = "btnCheckEligibility"
         Me.btnCheckEligibility.Size = New System.Drawing.Size(210, 48)
-        Me.btnCheckEligibility.TabIndex = 22
+        Me.btnCheckEligibility.TabIndex = 23
         Me.btnCheckEligibility.Text = "Check Eligibility"
         Me.btnCheckEligibility.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnCheckEligibility.FlatAppearance.BorderSize = 0
+        Me.btnCheckEligibility.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(3, 140, 210)
         Me.btnCheckEligibility.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnCheckEligibility.UseVisualStyleBackColor = False
         ' btnCalculateRepayment
@@ -319,10 +332,11 @@ Partial Class frmTravelLoan
         Me.btnCalculateRepayment.Location = New System.Drawing.Point(255, 630)
         Me.btnCalculateRepayment.Name = "btnCalculateRepayment"
         Me.btnCalculateRepayment.Size = New System.Drawing.Size(230, 48)
-        Me.btnCalculateRepayment.TabIndex = 23
+        Me.btnCalculateRepayment.TabIndex = 24
         Me.btnCalculateRepayment.Text = "Calculate Repayment"
         Me.btnCalculateRepayment.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnCalculateRepayment.FlatAppearance.BorderSize = 0
+        Me.btnCalculateRepayment.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(3, 140, 210)
         Me.btnCalculateRepayment.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnCalculateRepayment.UseVisualStyleBackColor = False
         Me.btnCalculateRepayment.Enabled = False
@@ -334,10 +348,11 @@ Partial Class frmTravelLoan
         Me.btnClear.Location = New System.Drawing.Point(500, 630)
         Me.btnClear.Name = "btnClear"
         Me.btnClear.Size = New System.Drawing.Size(170, 48)
-        Me.btnClear.TabIndex = 24
+        Me.btnClear.TabIndex = 25
         Me.btnClear.Text = "Clear"
         Me.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnClear.FlatAppearance.BorderSize = 0
+        Me.btnClear.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(3, 140, 210)
         Me.btnClear.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnClear.UseVisualStyleBackColor = False
         ' btnBack
@@ -348,21 +363,24 @@ Partial Class frmTravelLoan
         Me.btnBack.Location = New System.Drawing.Point(700, 630)
         Me.btnBack.Name = "btnBack"
         Me.btnBack.Size = New System.Drawing.Size(190, 48)
-        Me.btnBack.TabIndex = 25
+        Me.btnBack.TabIndex = 26
         Me.btnBack.Text = "Back to Dashboard"
         Me.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnBack.FlatAppearance.BorderSize = 0
+        Me.btnBack.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(3, 140, 210)
         Me.btnBack.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnBack.UseVisualStyleBackColor = False
         '
         ' frmTravelLoan
         '
         Me.AcceptButton = Me.btnCheckEligibility
+        Me.CancelButton = Me.btnBack
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(244, 247, 250)
         Me.ClientSize = New System.Drawing.Size(920, 710)
         Me.Controls.Add(Me.pnlHeader)
+        Me.Controls.Add(Me.pnlAccent)
         Me.Controls.Add(Me.grpApplicant)
         Me.Controls.Add(Me.grpLoanSummary)
         Me.Controls.Add(Me.btnCheckEligibility)
@@ -376,6 +394,7 @@ Partial Class frmTravelLoan
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Travel Loan Management"
         Me.pnlHeader.ResumeLayout(False)
+        Me.pnlAccent.ResumeLayout(False)
         Me.grpApplicant.ResumeLayout(False)
         Me.grpLoanSummary.ResumeLayout(False)
         Me.ResumeLayout(False)
@@ -385,6 +404,7 @@ Partial Class frmTravelLoan
     Friend WithEvents pnlHeader As System.Windows.Forms.Panel
     Friend WithEvents lblTitle As System.Windows.Forms.Label
     Friend WithEvents lblSubtitle As System.Windows.Forms.Label
+    Friend WithEvents pnlAccent As System.Windows.Forms.Panel
     Friend WithEvents grpApplicant As System.Windows.Forms.GroupBox
     Friend WithEvents lblApplicantName As System.Windows.Forms.Label
     Friend WithEvents txtApplicantName As System.Windows.Forms.TextBox
