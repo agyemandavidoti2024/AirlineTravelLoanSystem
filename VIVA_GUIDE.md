@@ -1,4 +1,4 @@
-﻿# How to Explain This Project (Viva Guide)
+# How to Explain This Project (Viva Guide)
 
 INFT 365 - Question 8 - AirlineTravelLoanSystem
 Agyeman David Oti - UEB3219224 - Level 300
@@ -18,7 +18,7 @@ formula."
 
 ## Form by form
 
-### 1. frmLogin (Part A)
+### 1. LoginForm (Part A)
 - Two text boxes: username and password. The password box has its
   `PasswordChar` property set to `*`, so the password is masked.
 - The correct username (`airlineadmin`) and password (`travel300`)
@@ -28,7 +28,7 @@ formula."
   `MessageBox` shows "Invalid Login Credentials".
 - `Trim()` removes accidental spaces before comparing.
 
-### 2. frmDashboard (Part D)
+### 2. DashboardForm (Part D)
 - Three buttons: Airline Ticket Billing, Travel Loan Management, Logout.
 - Each module button creates the form with `New` and opens it with
   `ShowDialog(Me)`. ShowDialog means the Dashboard waits behind it,
@@ -36,7 +36,7 @@ formula."
 - Logout closes the Dashboard, which returns the user to the Login
   form that was hidden behind it.
 
-### 3. frmAirlineBilling (Part B)
+### 3. AirlineBillingForm (Part B)
 - Radio buttons for travel class - only one can be selected at a time,
   which is correct because a passenger flies in one class.
 - Check boxes for additional services - any combination can be selected.
@@ -51,7 +51,7 @@ formula."
   `Integer.TryParse` checks the number of passengers is a whole
   number above zero, so typing letters does not crash the program.
 
-### 4. frmTravelLoan (Part C)
+### 4. TravelLoanForm (Part C)
 - Collects applicant name, monthly income, years employed and loan amount.
 - Eligibility uses `AndAlso`: income must be at least GH₵3,500
   **and** years employed at least 2. Failing either one rejects the loan.
@@ -98,7 +98,7 @@ and it is disabled again if the income or years are changed.
 
 **Where does the program start?**
 `Program.vb`, in `Sub Main`, which runs the Login form first with
-`Application.Run(New frmLogin())`.
+`Application.Run(New LoginForm())`.
 
 ## Demo script (2 minutes)
 

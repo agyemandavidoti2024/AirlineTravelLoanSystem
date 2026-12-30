@@ -1,4 +1,4 @@
-﻿# Integrated Airline Ticket Billing and Travel Loan Management System
+# Integrated Airline Ticket Billing and Travel Loan Management System
 
 **INFT 365 - Programming with VB.Net**
 **Individual Assignment - Question 8**
@@ -40,7 +40,7 @@ Billing module and a Travel Loan Management module.
 ## 3. Tools and Technology
 
 - **Language:** Visual Basic .NET (VB.NET)
-- **Framework:** .NET Framework 4.7.2, Windows Forms
+- **Framework:** .NET 10.0 (net10.0-windows), Windows Forms
 - **IDE:** Microsoft Visual Studio
 - **Version control:** Git and GitHub
 
@@ -49,26 +49,26 @@ Billing module and a Travel Loan Management module.
 The system has four forms, each with one clear responsibility:
 
 ```
-Program.vb  ->  frmLogin  ->  frmDashboard  ->  frmAirlineBilling
-                                            ->  frmTravelLoan
-                              Logout returns to frmLogin
+Program.vb  ->  LoginForm  ->  DashboardForm  ->  AirlineBillingForm
+                                            ->  TravelLoanForm
+                              Logout returns to LoginForm
 ```
 
 ![Form designs](docs/form-previews.png)
 
-### 4.1 Login Form (frmLogin)
+### 4.1 Login Form (LoginForm)
 Accepts a username and a masked password. The hardcoded credentials
 are username `airlineadmin` and password `travel300`. Correct
 credentials open the Dashboard; wrong credentials display
 "Invalid Login Credentials".
 
-### 4.2 Dashboard (frmDashboard)
+### 4.2 Dashboard (DashboardForm)
 The main menu. It provides buttons to the Airline Ticket Billing
 module, the Travel Loan Management module and Logout. Logout returns
 the user to the Login form. Modules open with `ShowDialog`, so
 closing a module returns the user to the Dashboard.
 
-### 4.3 Airline Ticket Billing (frmAirlineBilling)
+### 4.3 Airline Ticket Billing (AirlineBillingForm)
 Collects the passenger name, travel class, number of passengers and
 optional additional services. Radio buttons are used for travel class
 because a passenger chooses exactly one class. Check boxes are used
@@ -95,7 +95,7 @@ Business logic:
 - Final Bill = Subtotal + VAT
 - Final Bill above GH₵10,000 displays "Premium Airline Booking Category"
 
-### 4.4 Travel Loan Management (frmTravelLoan)
+### 4.4 Travel Loan Management (TravelLoanForm)
 Collects the applicant name, monthly income, years employed and loan
 amount requested. An applicant is eligible only when both conditions
 are met:

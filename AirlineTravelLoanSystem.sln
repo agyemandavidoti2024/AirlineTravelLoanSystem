@@ -1,8 +1,8 @@
-﻿Microsoft Visual Studio Solution File, Format Version 12.00
+Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "AirlineTravelLoanSystem", "AirlineTravelLoanSystem\AirlineTravelLoanSystem.vbproj", "{FA906857-AFB0-5EBB-B949-3A5B1FECD6E5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AirlineTravelLoanSystem", "AirlineTravelLoanSystem\AirlineTravelLoanSystem.vbproj", "{B7E3A2C4-5D6F-4A8B-9C1D-2E3F4A5B6C7D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -10,15 +10,9 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{FA906857-AFB0-5EBB-B949-3A5B1FECD6E5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FA906857-AFB0-5EBB-B949-3A5B1FECD6E5}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FA906857-AFB0-5EBB-B949-3A5B1FECD6E5}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FA906857-AFB0-5EBB-B949-3A5B1FECD6E5}.Release|Any CPU.Build.0 = Release|Any CPU
-	EndGlobalSection
-	GlobalSection(SolutionProperties) = preSolution
-		HideSolutionNode = FALSE
-	EndGlobalSection
-	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {6123DC22-D2F2-508A-BE94-C5E3EF9A9734}
+		{B7E3A2C4-5D6F-4A8B-9C1D-2E3F4A5B6C7D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7E3A2C4-5D6F-4A8B-9C1D-2E3F4A5B6C7D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7E3A2C4-5D6F-4A8B-9C1D-2E3F4A5B6C7D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7E3A2C4-5D6F-4A8B-9C1D-2E3F4A5B6C7D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

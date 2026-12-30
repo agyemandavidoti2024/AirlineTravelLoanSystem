@@ -1,123 +1,38 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    AirlineTravelLoanSystem
+    INFT 365 - Programming with VB.NET
+    Individual Assignment - Question 8
+    Agyeman David Oti - UEB3219224 - Level 300
+  -->
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{FA906857-AFB0-5EBB-B949-3A5B1FECD6E5}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-    <StartupObject>AirlineTravelLoanSystem.Program</StartupObject>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>AirlineTravelLoanSystem</RootNamespace>
     <AssemblyName>AirlineTravelLoanSystem</AssemblyName>
-    <FileAlignment>512</FileAlignment>
-    <MyType>Empty</MyType>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
-    <Deterministic>true</Deterministic>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <DefineDebug>true</DefineDebug>
-    <DefineTrace>true</DefineTrace>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DocumentationFile>AirlineTravelLoanSystem.xml</DocumentationFile>
-    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugType>pdbonly</DebugType>
-    <DefineDebug>false</DefineDebug>
-    <DefineTrace>true</DefineTrace>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DocumentationFile>AirlineTravelLoanSystem.xml</DocumentationFile>
-    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
-  </PropertyGroup>
-  <PropertyGroup>
+    <StartupObject>AirlineTravelLoanSystem.Program</StartupObject>
+    <OptionStrict>On</OptionStrict>
     <OptionExplicit>On</OptionExplicit>
-  </PropertyGroup>
-  <PropertyGroup>
-    <OptionCompare>Binary</OptionCompare>
-  </PropertyGroup>
-  <PropertyGroup>
-    <OptionStrict>Off</OptionStrict>
-  </PropertyGroup>
-  <PropertyGroup>
     <OptionInfer>On</OptionInfer>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
+
+  <!-- Background artwork, embedded into the application -->
   <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Windows.Forms" />
-    <Reference Include="Microsoft.VisualBasic" />
-  </ItemGroup>
-  <ItemGroup>
-    <Import Include="Microsoft.VisualBasic" />
-    <Import Include="System" />
-    <Import Include="System.Drawing" />
-    <Import Include="System.Windows.Forms" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Include="Program.vb" />
-    <Compile Include="frmLogin.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmLogin.Designer.vb">
-      <DependentUpon>frmLogin.vb</DependentUpon>
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmDashboard.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmDashboard.Designer.vb">
-      <DependentUpon>frmDashboard.vb</DependentUpon>
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmAirlineBilling.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmAirlineBilling.Designer.vb">
-      <DependentUpon>frmAirlineBilling.vb</DependentUpon>
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmTravelLoan.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmTravelLoan.Designer.vb">
-      <DependentUpon>frmTravelLoan.vb</DependentUpon>
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="My Project\AssemblyInfo.vb" />
-    <Compile Include="My Project\Resources.Designer.vb">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="My Project\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+    <EmbeddedResource Include="Resources\bg_login.png">
+      <LogicalName>AirlineTravelLoanSystem.Resources.bg_login.png</LogicalName>
     </EmbeddedResource>
-    <None Include="Resources\bg_login.png" />
-    <None Include="Resources\bg_dashboard.png" />
-    <None Include="Resources\bg_billing.png" />
-    <None Include="Resources\bg_loan.png" />
-    <EmbeddedResource Include="frmLogin.resx">
-      <DependentUpon>frmLogin.vb</DependentUpon>
+    <EmbeddedResource Include="Resources\bg_dashboard.png">
+      <LogicalName>AirlineTravelLoanSystem.Resources.bg_dashboard.png</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmDashboard.resx">
-      <DependentUpon>frmDashboard.vb</DependentUpon>
+    <EmbeddedResource Include="Resources\bg_billing.png">
+      <LogicalName>AirlineTravelLoanSystem.Resources.bg_billing.png</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmAirlineBilling.resx">
-      <DependentUpon>frmAirlineBilling.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmTravelLoan.resx">
-      <DependentUpon>frmTravelLoan.vb</DependentUpon>
+    <EmbeddedResource Include="Resources\bg_loan.png">
+      <LogicalName>AirlineTravelLoanSystem.Resources.bg_loan.png</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+
 </Project>

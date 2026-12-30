@@ -1,4 +1,4 @@
-﻿# System Check - Question 8 Requirement Audit
+# System Check - Question 8 Requirement Audit
 
 AirlineTravelLoanSystem - Agyeman David Oti - UEB3219224 - Level 300
 INFT 365 Programming with VB.Net - Dr. Kwabena Adu

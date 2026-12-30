@@ -1,11 +1,7 @@
-﻿# Visual Studio build output - do not commit these to GitHub
-.vs/
+# Visual Studio / .NET build output
 bin/
 obj/
+.vs/
 *.user
 *.suo
-*.userosscache
-*.sln.docstates
-
-# Local files
-.env
+TestResults/
