@@ -1,8 +1,9 @@
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{778DAE3C-4631-46EA-AA77-85C1314464D9}") = "AirlineTravelLoanSystem", "AirlineTravelLoanSystem\AirlineTravelLoanSystem.vbproj", "{B7E3A2C4-5D6F-4A8B-9C1D-2E3F4A5B6C7D}"
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "AirlineTravelLoanSystem", "AirlineTravelLoanSystem\AirlineTravelLoanSystem.vbproj", "{DB8906FA-02B7-4B92-B5F4-2FE2D4F6017F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -10,9 +11,15 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{B7E3A2C4-5D6F-4A8B-9C1D-2E3F4A5B6C7D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{B7E3A2C4-5D6F-4A8B-9C1D-2E3F4A5B6C7D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{B7E3A2C4-5D6F-4A8B-9C1D-2E3F4A5B6C7D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{B7E3A2C4-5D6F-4A8B-9C1D-2E3F4A5B6C7D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DB8906FA-02B7-4B92-B5F4-2FE2D4F6017F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DB8906FA-02B7-4B92-B5F4-2FE2D4F6017F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DB8906FA-02B7-4B92-B5F4-2FE2D4F6017F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DB8906FA-02B7-4B92-B5F4-2FE2D4F6017F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DBB41397-61D7-4DE5-87B9-2241AEF40700}
 	EndGlobalSection
 EndGlobal

@@ -1,14 +1,11 @@
-' AirlineTravelLoanSystem - INFT 365 Question 8
-' Agyeman David Oti (UEB3219224)
-' Entry point: the Login form is shown first.
-
-Imports System
 Imports System.Windows.Forms
 
-Module Program
+' Entry point of the application.
+' The program always starts at the Login form, as required by Question 8.
+Public Module Program
 
     <STAThread>
-    Sub Main()
+    Public Sub Main()
         Application.EnableVisualStyles()
         Application.SetCompatibleTextRenderingDefault(False)
         Application.Run(New LoginForm())

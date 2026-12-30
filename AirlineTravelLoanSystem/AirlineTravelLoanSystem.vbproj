@@ -10,6 +10,9 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
+    <!-- Allows the project to also build on a non-Windows machine.
+         It has no effect when opened in Visual Studio on Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <RootNamespace>AirlineTravelLoanSystem</RootNamespace>
     <AssemblyName>AirlineTravelLoanSystem</AssemblyName>
     <StartupObject>AirlineTravelLoanSystem.Program</StartupObject>
@@ -18,12 +21,5 @@
     <OptionInfer>On</OptionInfer>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
-
-  <!-- Background artwork, embedded into the application -->
-  <ItemGroup>
-    <EmbeddedResource Include="Resources\bg_hero.jpg">
-      <LogicalName>AirlineTravelLoanSystem.Resources.bg_hero.jpg</LogicalName>
-    </EmbeddedResource>
-  </ItemGroup>
 
 </Project>

@@ -1,35 +1,31 @@
-' Input validation helpers shared by the forms.
+' Small shared checks so every form validates input the same way
+' and the program never crashes on bad input.
+Public Module ValidationService
 
-Imports System.Windows.Forms
-
-Public Class ValidationService
-
-    Public Shared Function IsBlank(text As String) As Boolean
+    Public Function IsBlank(text As String) As Boolean
         Return String.IsNullOrWhiteSpace(text)
     End Function
 
-    ' Whole number greater than zero, e.g. number of passengers.
-    Public Shared Function TryPositiveWholeNumber(text As String,
-                                                  ByRef value As Integer) As Boolean
-        Return Integer.TryParse(text.Trim(), value) AndAlso value > 0
+    ' Tries to read a whole number (for passengers and years employed).
+    ' Returns False for empty text, letters, decimals or out-of-range values.
+    Public Function TryReadWholeNumber(text As String, minimum As Integer,
+                                       maximum As Integer, ByRef result As Integer) As Boolean
+        result = 0
+        Dim value As Integer
+        If Not Integer.TryParse(text.Trim(), value) Then Return False
+        If value < minimum OrElse value > maximum Then Return False
+        result = value
+        Return True
     End Function
 
-    ' Whole number that may be zero, e.g. years employed.
-    Public Shared Function TryNonNegativeWholeNumber(text As String,
-                                                     ByRef value As Integer) As Boolean
-        Return Integer.TryParse(text.Trim(), value) AndAlso value >= 0
+    ' Tries to read a money amount greater than zero (income, loan amount).
+    Public Function TryReadMoney(text As String, ByRef result As Decimal) As Boolean
+        result = 0D
+        Dim value As Decimal
+        If Not Decimal.TryParse(text.Trim(), value) Then Return False
+        If value <= 0D Then Return False
+        result = value
+        Return True
     End Function
 
-    ' Money amount greater than zero, e.g. income and loan amount.
-    Public Shared Function TryPositiveAmount(text As String,
-                                             ByRef value As Decimal) As Boolean
-        Return Decimal.TryParse(text.Trim(), value) AndAlso value > 0D
-    End Function
-
-    ' Shows a standard warning message box.
-    Public Shared Sub ShowWarning(message As String)
-        MessageBox.Show(message, "Invalid Input",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning)
-    End Sub
-
-End Class
+End Module

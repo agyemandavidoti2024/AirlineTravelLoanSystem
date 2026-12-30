@@ -1,32 +1,28 @@
-' Holds the details of one completed ticket bill.
-
-Imports System
-Imports System.Collections.Generic
-
+' Holds the details and results of one airline ticket bill.
+' The Billing form fills this in through BillingService, and the
+' receipt is printed from these same values.
 Public Class BillingTransaction
 
-    Public Property ReceiptNumber As String = ""
     Public Property PassengerName As String = ""
     Public Property TravelClass As String = ""
     Public Property TicketPrice As Decimal
     Public Property NumberOfPassengers As Integer
-    Public Property SelectedServices As New List(Of String)
-    Public Property TicketCharges As Decimal
-    Public Property AdditionalServiceCharges As Decimal
-    Public Property Subtotal As Decimal
-    Public Property Vat As Decimal
-    Public Property FinalBill As Decimal
-    Public Property IsPremium As Boolean
-    Public Property TransactionDate As DateTime = DateTime.Now
 
-    ' Booking classification shown on the form and the receipt.
-    Public ReadOnly Property Classification As String
-        Get
-            If IsPremium Then
-                Return "Premium Airline Booking Category"
-            End If
-            Return "Standard Airline Booking Category"
-        End Get
-    End Property
+    ' Names of the optional services the passenger selected.
+    Public Property SelectedServices As New List(Of String)
+
+    ' Total cost of the selected services for ONE passenger.
+    Public Property ServicesPerPassenger As Decimal
+
+    Public Property TicketCharges As Decimal
+    Public Property ServiceCharges As Decimal
+    Public Property Subtotal As Decimal
+    Public Property VatAmount As Decimal
+    Public Property FinalBill As Decimal
+
+    ' True when the final bill is more than GH₵10,000.
+    Public Property IsPremium As Boolean
+
+    Public Property TransactionDate As DateTime = DateTime.Now
 
 End Class

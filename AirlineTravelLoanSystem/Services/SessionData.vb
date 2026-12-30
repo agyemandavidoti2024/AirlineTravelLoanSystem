@@ -1,47 +1,41 @@
-' Figures collected during the current session,
-' shown on the dashboard summary cards.
-
-Imports System
-Imports System.Collections.Generic
-
+' Keeps a simple record of what has actually been calculated since
+' the user logged in. The Dashboard summary cards read from here,
+' so the figures are always real - never invented.
 Public Module SessionData
 
-    Public Property TicketsProcessed As Integer
-    Public Property TotalBillingAmount As Decimal
-    Public Property LoanApplicationsProcessed As Integer
-    Public Property EligibleLoanApplications As Integer
-    Public ReadOnly Property RecentTransactions As New List(Of String)
+    Public Property BillsCalculated As Integer
+    Public Property LoansApproved As Integer
+    Public Property LoansRejected As Integer
+    Public Property LastFinalBill As Decimal
+    Public Property HasLastBill As Boolean
+    Public Property LastMonthlyRepayment As Decimal
+    Public Property HasLastLoan As Boolean
 
-    Private _receiptCounter As Integer = 0
-
-    ' Generates the next receipt number, e.g. ATL-20261230-001.
-    Public Function NextReceiptNumber() As String
-        _receiptCounter += 1
-        Return "ATL-" & DateTime.Now.ToString("yyyyMMdd") &
-               "-" & _receiptCounter.ToString("000")
-    End Function
-
-    Public Sub RecordBill(transaction As BillingTransaction)
-        TicketsProcessed += 1
-        TotalBillingAmount += transaction.FinalBill
-        AddRecent("Ticket bill - " & transaction.PassengerName & " - " &
-                  ThemeManager.Money(transaction.FinalBill))
+    Public Sub RecordBill(bill As BillingTransaction)
+        BillsCalculated += 1
+        LastFinalBill = bill.FinalBill
+        HasLastBill = True
     End Sub
 
     Public Sub RecordLoan(application As LoanApplication)
-        LoanApplicationsProcessed += 1
         If application.IsEligible Then
-            EligibleLoanApplications += 1
+            LoansApproved += 1
+            LastMonthlyRepayment = application.MonthlyRepayment
+            HasLastLoan = True
+        Else
+            LoansRejected += 1
         End If
-        AddRecent("Loan application - " & application.ApplicantName & " - " &
-                  application.EligibilityStatus)
     End Sub
 
-    Private Sub AddRecent(entry As String)
-        RecentTransactions.Insert(0, DateTime.Now.ToString("HH:mm") & "  " & entry)
-        If RecentTransactions.Count > 8 Then
-            RecentTransactions.RemoveAt(RecentTransactions.Count - 1)
-        End If
+    ' Called when the user logs out, so the next session starts clean.
+    Public Sub Reset()
+        BillsCalculated = 0
+        LoansApproved = 0
+        LoansRejected = 0
+        LastFinalBill = 0D
+        HasLastBill = False
+        LastMonthlyRepayment = 0D
+        HasLastLoan = False
     End Sub
 
 End Module

@@ -1,147 +1,147 @@
-' Login form (Question 8, Part A).
-' Username: airlineadmin, Password: travel300
-' Split-screen layout: sign-in panel on the left, photo on the right.
-
-Imports System
 Imports System.Drawing
 Imports System.Windows.Forms
 
-Public Class LoginForm
+' Part A: User Authentication.
+' Only the hardcoded credentials from the assignment can open the Dashboard.
+Partial Public Class LoginForm
     Inherits Form
 
+    ' Hardcoded system credentials (Question 8, Part A).
     Private Const CorrectUsername As String = "airlineadmin"
     Private Const CorrectPassword As String = "travel300"
 
     Private txtUsername As TextBox
     Private txtPassword As TextBox
     Private chkShowPassword As CheckBox
+    Private lblMessage As Label
 
     Public Sub New()
-        Text = "Airline Travel Loan System"
-        ClientSize = New Size(980, 580)
-        FormBorderStyle = FormBorderStyle.FixedSingle
-        MaximizeBox = False
-        StartPosition = FormStartPosition.CenterScreen
-        Font = ThemeManager.BodyFont
-        BackColor = Color.White
+        InitializeComponent()
+        ThemeManager.PrepareForm(Me, "Airline Travel Loan System - Login", 1000, 640)
+        BuildLayout()
+    End Sub
 
-        BuildSignInPanel()
-        BuildArtworkPanel()
+    Private Sub BuildLayout()
+        ' Left navy panel with the system name.
+        Dim sidePanel As New Panel()
+        sidePanel.Location = New Point(0, 0)
+        sidePanel.Size = New Size(400, 640)
+        sidePanel.BackColor = ThemeManager.Navy
+
+        Dim planeLabel As Label = ThemeManager.MakeLabel("✈", New Font("Segoe UI", 44.0F),
+                                                         ThemeManager.Highlight, 48, 92, 90, 70)
+        Dim systemName As Label = ThemeManager.MakeLabel("Airline Travel" & vbCrLf & "Loan System",
+                                                         New Font("Segoe UI", 27.0F, FontStyle.Bold),
+                                                         Color.White, 48, 172, 320, 92)
+        Dim systemInfo As Label = ThemeManager.MakeLabel(
+            "Integrated Airline Ticket Billing and" & vbCrLf &
+            "Travel Loan Management System" & vbCrLf & vbCrLf &
+            "INFT 365 - Programming with VB.NET" & vbCrLf &
+            "Individual Assignment - Question 8",
+            ThemeManager.BodyFont(), Color.FromArgb(190, 208, 226), 48, 286, 330, 120)
+        Dim stripe As New Panel()
+        stripe.Location = New Point(48, 440)
+        stripe.Size = New Size(64, 4)
+        stripe.BackColor = ThemeManager.Highlight
+        Dim studentLabel As Label = ThemeManager.MakeLabel(
+            "Agyeman David Oti" & vbCrLf & "UEB3219224  •  Level 300",
+            ThemeManager.BodyFont(), Color.White, 48, 462, 320, 52)
+
+        sidePanel.Controls.Add(planeLabel)
+        sidePanel.Controls.Add(systemName)
+        sidePanel.Controls.Add(systemInfo)
+        sidePanel.Controls.Add(stripe)
+        sidePanel.Controls.Add(studentLabel)
+        Me.Controls.Add(sidePanel)
+
+        ' Right side: the login card.
+        Dim card As Panel = ThemeManager.MakeCard(452, 96, 496, 448)
+        card.Controls.Add(ThemeManager.MakeLabel("Welcome back", ThemeManager.TitleFont(),
+                                                 ThemeManager.Navy, 40, 32, 400, 38))
+        card.Controls.Add(ThemeManager.MakeLabel("Sign in to continue to the dashboard.",
+                                                 ThemeManager.BodyFont(), ThemeManager.TextMuted,
+                                                 40, 74, 400, 26))
+
+        card.Controls.Add(ThemeManager.MakeLabel("Username", ThemeManager.BoldFont(),
+                                                 ThemeManager.TextDark, 40, 122, 200, 24))
+        txtUsername = ThemeManager.MakeTextBox(40, 150, 416)
+        card.Controls.Add(txtUsername)
+
+        card.Controls.Add(ThemeManager.MakeLabel("Password", ThemeManager.BoldFont(),
+                                                 ThemeManager.TextDark, 40, 202, 200, 24))
+        txtPassword = ThemeManager.MakeTextBox(40, 230, 416)
+        txtPassword.UseSystemPasswordChar = True   ' mask the password characters
+        card.Controls.Add(txtPassword)
+
+        chkShowPassword = New CheckBox()
+        chkShowPassword.Text = "Show password"
+        chkShowPassword.Font = ThemeManager.SmallFont()
+        chkShowPassword.ForeColor = ThemeManager.TextMuted
+        chkShowPassword.Location = New Point(40, 272)
+        chkShowPassword.Size = New Size(180, 24)
+        AddHandler chkShowPassword.CheckedChanged, AddressOf ShowPasswordChanged
+        card.Controls.Add(chkShowPassword)
+
+        lblMessage = ThemeManager.MakeLabel("", ThemeManager.BoldFont(),
+                                            ThemeManager.ErrorRed, 40, 304, 416, 26)
+        card.Controls.Add(lblMessage)
+
+        Dim btnLogin As Button = ThemeManager.MakeButton("Login", 40, 340, 416, 48, True)
+        AddHandler btnLogin.Click, AddressOf LoginClicked
+        card.Controls.Add(btnLogin)
+
+        Dim btnClear As Button = ThemeManager.MakeButton("Clear", 40, 398, 416, 40, False)
+        btnClear.Location = New Point(40, 394)
+        btnClear.Size = New Size(416, 38)
+        AddHandler btnClear.Click, AddressOf ClearClicked
+        card.Controls.Add(btnClear)
+
+        Me.Controls.Add(card)
+        Me.AcceptButton = btnLogin   ' pressing Enter also logs in
         txtUsername.Focus()
     End Sub
 
-    ' Left panel: heading and sign-in fields, left aligned.
-    Private Sub BuildSignInPanel()
-        Dim panel As New Panel With {
-            .Location = New Point(0, 0),
-            .Size = New Size(460, 580),
-            .BackColor = Color.White
-        }
-        Controls.Add(panel)
-
-        ThemeManager.MakeLabel(panel, "INFT 365  •  QUESTION 8", 48, 44, True, 9,
-                               ThemeManager.SkyBlue)
-        ThemeManager.MakeLabel(panel, "Airline Travel", 46, 72, True, 27)
-        ThemeManager.MakeLabel(panel, "Loan System", 46, 112, True, 27)
-        ThemeManager.MakeLabel(panel, "Ticket billing and travel loan management",
-                               48, 158, False, 10.5, ThemeManager.GreyText)
-
-        ThemeManager.MakeLabel(panel, "Username", 48, 212, True, 10.5)
-        txtUsername = ThemeManager.MakeTextBox(panel, 48, 238, 364)
-
-        ThemeManager.MakeLabel(panel, "Password", 48, 290, True, 10.5)
-        txtPassword = ThemeManager.MakeTextBox(panel, 48, 316, 364)
-        txtPassword.PasswordChar = "*"c
-
-        chkShowPassword = New CheckBox With {
-            .Text = "Show password",
-            .Location = New Point(48, 360),
-            .AutoSize = True,
-            .Font = ThemeManager.SmallFont,
-            .ForeColor = ThemeManager.Navy,
-            .BackColor = Color.Transparent
-        }
-        AddHandler chkShowPassword.CheckedChanged, AddressOf ShowPasswordChanged
-        panel.Controls.Add(chkShowPassword)
-
-        Dim btnLogin As Button = ThemeManager.MakeButton(
-            panel, "Sign In", 48, 402, 364, 50, ThemeManager.Navy)
-        AddHandler btnLogin.Click, AddressOf LoginClicked
-        AcceptButton = btnLogin
-
-        Dim btnClear As New Button With {
-            .Text = "Clear",
-            .Location = New Point(48, 462),
-            .Size = New Size(80, 32),
-            .Font = ThemeManager.SmallFont,
-            .ForeColor = ThemeManager.GreyText,
-            .BackColor = Color.White,
-            .FlatStyle = FlatStyle.Flat,
-            .Cursor = Cursors.Hand
-        }
-        btnClear.FlatAppearance.BorderSize = 0
-        AddHandler btnClear.Click, AddressOf ClearClicked
-        panel.Controls.Add(btnClear)
-
-        ThemeManager.MakeLabel(panel, "Agyeman David Oti  |  UEB3219224  |  Level 300",
-                               48, 528, False, 9, ThemeManager.GreyText)
-    End Sub
-
-    ' Right panel: aircraft photo.
-    Private Sub BuildArtworkPanel()
-        Dim picture As New PictureBox With {
-            .Location = New Point(460, 0),
-            .Size = New Size(520, 580),
-            .SizeMode = PictureBoxSizeMode.StretchImage,
-            .Image = ThemeManager.BackgroundImage("bg_hero")
-        }
-        Controls.Add(picture)
-
-        Dim credit As New Label With {
-            .Text = "Photo: Max Chen / Pexels",
-            .Font = New Font("Segoe UI", 8),
-            .ForeColor = Color.White,
-            .BackColor = Color.Transparent,
-            .Location = New Point(806, 552),
-            .AutoSize = True
-        }
-        Controls.Add(credit)
-        credit.BringToFront()
-    End Sub
-
     Private Sub ShowPasswordChanged(sender As Object, e As EventArgs)
-        txtPassword.PasswordChar = If(chkShowPassword.Checked, ChrW(0), "*"c)
+        txtPassword.UseSystemPasswordChar = Not chkShowPassword.Checked
     End Sub
 
     Private Sub ClearClicked(sender As Object, e As EventArgs)
         txtUsername.Clear()
         txtPassword.Clear()
         chkShowPassword.Checked = False
+        lblMessage.Text = ""
         txtUsername.Focus()
     End Sub
 
     Private Sub LoginClicked(sender As Object, e As EventArgs)
-        If ValidationService.IsBlank(txtUsername.Text) OrElse
-           ValidationService.IsBlank(txtPassword.Text) Then
-            ValidationService.ShowWarning("Please enter both username and password.")
+        ' First make sure both fields have been filled in.
+        If ValidationService.IsBlank(txtUsername.Text) OrElse ValidationService.IsBlank(txtPassword.Text) Then
+            lblMessage.Text = "Please enter both username and password."
             Return
         End If
 
-        If txtUsername.Text.Trim() = CorrectUsername AndAlso
-           txtPassword.Text = CorrectPassword Then
-            Hide()
-            Using dashboard As New DashboardForm()
-                dashboard.ShowDialog()
-            End Using
-            txtPassword.Clear()
-            Show()
-            txtUsername.Focus()
+        If txtUsername.Text.Trim() = CorrectUsername AndAlso txtPassword.Text = CorrectPassword Then
+            lblMessage.Text = ""
+            SessionData.Reset()
+            Dim dashboard As New DashboardForm(Me)
+            Me.Hide()
+            dashboard.Show()
         Else
+            lblMessage.Text = "Invalid Login Credentials"
             MessageBox.Show("Invalid Login Credentials", "Login Failed",
-                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
             txtPassword.Clear()
             txtPassword.Focus()
         End If
+    End Sub
+
+    ' Called by the Dashboard on logout, ready for the next sign-in.
+    Public Sub PrepareForNextLogin()
+        txtPassword.Clear()
+        chkShowPassword.Checked = False
+        lblMessage.Text = ""
+        Me.Show()
+        txtUsername.Focus()
     End Sub
 
 End Class

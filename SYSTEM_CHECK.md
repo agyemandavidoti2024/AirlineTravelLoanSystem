@@ -1,56 +1,70 @@
-# System Check - Question 8 Requirement Audit
+# System Check — Question 8 Requirements
 
-AirlineTravelLoanSystem - Agyeman David Oti - UEB3219224 - Level 300
-INFT 365 Programming with VB.Net - Dr. Kwabena Adu
+Every requirement in the lecturer's Question 8 paper, and where it is
+implemented in this project.
 
-Every requirement in Question 8 was checked against the code.
+## General instructions
 
-## Part A - Login
-- [x] Username and password boxes, password masked with `*`
-- [x] Hardcoded credentials: `airlineadmin` / `travel300`
-- [x] Correct login opens the Dashboard
-- [x] Wrong login shows exactly "Invalid Login Credentials"
+| # | Requirement | Where it is implemented | Status |
+|---|---|---|---|
+| 1 | One VB.NET Windows Forms project | `AirlineTravelLoanSystem.vbproj` (net10.0-windows, Windows Forms) | ✔ |
+| 2 | Project named `AirlineTravelLoanSystem` | Project file, root namespace and assembly name | ✔ |
+| 3 | Separate forms for each module | `Forms\LoginForm.vb`, `DashboardForm.vb`, `AirlineBillingForm.vb`, `TravelLoanForm.vb` (+ About, Receipt) | ✔ |
+| 4 | Proper navigation between forms | Login → Dashboard; sidebar opens Billing/Loan/About; Back buttons return; Logout → Login | ✔ |
+| 5 | Code commented appropriately | Comments throughout every file | ✔ |
+| 6 | Commit and push to GitHub | To be done by the student after running the project | ⏳ |
+| 7 | Complete project folder on a labelled pendrive | Folder named `UEB3219224_AgyemanDavidOti_Level300_Project` | ⏳ |
+| 8 | Folder format IndexNumber_FullName_Level300_Project | `UEB3219224_AgyemanDavidOti_Level300_Project` | ✔ |
 
-## Part B - Airline Ticket Billing
-- [x] Passenger name, travel class, number of passengers
-- [x] Economy GH₵500, Business GH₵900, First Class GH₵1,500 per passenger
-- [x] Extra Baggage GH₵100, In-flight Meal GH₵80, Priority Boarding GH₵120
-- [x] Ticket Charges = price x passengers
-- [x] Additional Services = selected services x passengers
-- [x] Subtotal, VAT 15%, Final Bill displayed separately
-- [x] Final Bill over GH₵10,000 shows "Premium Airline Booking Category"
+## Part A — User Authentication
 
-## Part C - Travel Loan
-- [x] Applicant name, monthly income, years employed, loan amount
-- [x] Eligible only if income >= GH₵3,500 AND years employed >= 2
-- [x] Rejected shows "Loan Application Rejected" and disables repayment
-- [x] 14% annual interest, 2 years, r = 0.14 / 12, n = 24
-- [x] Amortization formula with `Math.Pow`
-- [x] Monthly Repayment and Total Repayment displayed
+| # | Requirement | Where it is implemented | Status |
+|---|---|---|---|
+| 9 | Login form accepts Username and Password | `LoginForm` text boxes | ✔ |
+| 10 | Password characters masked | `txtPassword.UseSystemPasswordChar = True` (show/hide option included) | ✔ |
+| 11 | Hardcoded credentials `airlineadmin` / `travel300` | Constants at the top of `LoginForm.vb` | ✔ |
+| 12 | Correct credentials open the Dashboard | `LoginClicked` shows `DashboardForm` | ✔ |
+| 13 | Incorrect credentials show "Invalid Login Credentials" | Message label + message box with the exact text | ✔ |
 
-## Part D - Dashboard and Instructions
-- [x] Buttons to Airline Billing, Travel Loan and Logout
-- [x] Logout returns to the Login form
-- [x] One project named AirlineTravelLoanSystem, separate form per module
-- [x] Code commented throughout
-- [x] Pushed to GitHub: https://github.com/agyemandavidoti2024/AirlineTravelLoanSystem
+## Part B — Airline Ticket Billing
 
-## Verified test results
-| Test | Expected | Result |
-|---|---|---|
-| Economy, 2 passengers, Baggage + Meal | Final GH₵1,564.00 | Pass |
-| First Class, 7 passengers, all services | Final GH₵14,490.00 + Premium message | Pass |
-| Income 4,000, 3 years, loan 20,000 | Monthly GH₵960.26, Total GH₵23,046.18 | Pass |
-| Income 3,000, 5 years | Rejected, repayment disabled | Pass |
-| Income 5,000, 1 year | Rejected, repayment disabled | Pass |
-| Empty name / letters for passengers | Warning message, no crash | Pass |
+| # | Requirement | Where it is implemented | Status |
+|---|---|---|---|
+| 14 | Accept Passenger Name | `txtPassengerName` on `AirlineBillingForm` | ✔ |
+| 15 | Travel Class: Economy 500 / Business 900 / First 1,500 per passenger | Radio buttons; prices in `BillingService` constants | ✔ |
+| 16 | Accept Number of Passengers | `txtPassengers`, validated as a whole number ≥ 1 | ✔ |
+| 17 | Optional services: Extra Baggage 100, In-flight Meal 80, Priority Boarding 120 | Checkboxes; prices in `BillingService` constants | ✔ |
+| 18 | Ticket Charges = Ticket Price × Passengers | `BillingService.CalculateBill` | ✔ |
+| 19 | Service Charges = Sum of selected services × Passengers | `BillingService.CalculateBill` | ✔ |
+| 20 | Subtotal = Ticket Charges + Service Charges | `BillingService.CalculateBill` | ✔ |
+| 21 | VAT = 15% of Subtotal | `VatRate = 0.15` in `BillingService` | ✔ |
+| 22 | Final Bill = Subtotal + VAT | `BillingService.CalculateBill` | ✔ |
+| 23 | Final Bill above 10,000 shows "Premium Airline Booking Category" | `IsPremium` flag; label on the billing form and receipt | ✔ |
 
-## Design features
-- Consistent navy header with orange accent stripe on every form
-- Hover effect on all buttons, cursor starts in the first input box
-- Enter key confirms (Calculate / Check Eligibility / Login),
-  Esc key goes back (Back to Dashboard / Exit)
-- Bill and loan summaries on a tinted panel, final amount highlighted
-- Summary names the selected services; loan summary shows amount and terms
-- Changing income or years after approval disables repayment until
-  eligibility is checked again, so an old approval cannot be reused
+## Part C — Travel Loan Management
+
+| # | Requirement | Where it is implemented | Status |
+|---|---|---|---|
+| 24 | Collect Applicant Name, Monthly Income, Years Employed, Loan Amount | Four text boxes on `TravelLoanForm` | ✔ |
+| 25 | Eligible if income ≥ 3,500 AND years employed ≥ 2 | `LoanService.IsEligible` | ✔ |
+| 26 | Otherwise display "Loan Application Rejected" | Status label with the exact text | ✔ |
+| 27 | Loan Repayment button disabled when rejected | `btnCalculate.Enabled = False` in `ShowResult` | ✔ |
+| 28 | Annual interest 14%, duration 2 years | Constants in `LoanService` | ✔ |
+| 29 | Amortization formula M = P·r·(1+r)ⁿ/((1+r)ⁿ−1), r = 0.14/12, n = 24 | `LoanService.MonthlyRepayment` | ✔ |
+| 30 | Display Monthly Repayment and Total Repayment | Navy repayment band + total label, GH₵ with 2 decimals | ✔ |
+
+## Part D — Dashboard
+
+| # | Requirement | Where it is implemented | Status |
+|---|---|---|---|
+| 31 | Navigation to Airline Ticket Billing module | Sidebar button + shortcut button | ✔ |
+| 32 | Navigation to Travel Loan Management module | Sidebar button + shortcut button | ✔ |
+| 33 | Logout returns to the Login form | `LogoutClicked` closes dashboard; login form is shown again | ✔ |
+
+## Extras beyond the paper
+
+- Show/hide password and Clear button on the login form.
+- Input validation with clear messages on every form (no crashes).
+- Billing receipt with print preview, printing and save-to-file.
+- Dashboard session summaries using only real calculated figures.
+- About page with student, course and system details.

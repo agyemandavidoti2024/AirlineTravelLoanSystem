@@ -1,11 +1,10 @@
-' Travel loan form (Question 8, Part C).
-' Eligibility and repayment are handled in LoanService.
-
-Imports System
 Imports System.Drawing
 Imports System.Windows.Forms
 
-Public Class TravelLoanForm
+' Part C: Travel Loan Management Module.
+' Checks eligibility first; a rejected applicant sees the rejection
+' message and the repayment button is disabled, as required.
+Partial Public Class TravelLoanForm
     Inherits Form
 
     Private txtApplicantName As TextBox
@@ -13,188 +12,213 @@ Public Class TravelLoanForm
     Private txtYearsEmployed As TextBox
     Private txtLoanAmount As TextBox
 
-    Private lblApplicantSummary As Label
-    Private lblEligibility As Label
+    Private lblStatus As Label
     Private lblMonthlyRepayment As Label
     Private lblTotalRepayment As Label
     Private lblMessage As Label
-    Private btnRepayment As Button
+    Private btnCalculate As Button
 
-    Private _application As LoanApplication
+    ' True once the current inputs have been recorded in the session,
+    ' so checking twice does not count the same application twice.
+    Private recordedForCurrentInputs As Boolean
 
     Public Sub New()
-        ThemeManager.StyleForm(Me, "Travel Loan Management", 1040, 660, "bg_loan")
-        ThemeManager.AddHeader(Me, "Travel Loan Management",
-                               "Eligibility: income at least GH₵3,500 and at least 2 years employed")
-        BuildInputCard()
-        BuildSummaryCard()
-        BuildButtons()
+        InitializeComponent()
+        ThemeManager.PrepareForm(Me, "Travel Loan Management", 1120, 740)
+        BuildLayout()
+    End Sub
+
+    Private Sub BuildLayout()
+        Me.Controls.Add(ThemeManager.MakeHeader(1120, "💳  Travel Loan Management",
+                                                "Eligible: monthly income GH₵3,500 or more and at least 2 years employed  •  14% interest over 2 years"))
+
+        ' ---- Input card (left) ----
+        Dim inputCard As Panel = ThemeManager.MakeCard(36, 112, 524, 592)
+        inputCard.Controls.Add(ThemeManager.MakeLabel("Loan application", ThemeManager.HeadingFont(),
+                                                      ThemeManager.Navy, 32, 24, 400, 28))
+
+        inputCard.Controls.Add(ThemeManager.MakeLabel("Applicant Name", ThemeManager.BoldFont(),
+                                                      ThemeManager.TextDark, 32, 68, 300, 24))
+        txtApplicantName = ThemeManager.MakeTextBox(32, 96, 460)
+        inputCard.Controls.Add(txtApplicantName)
+
+        inputCard.Controls.Add(ThemeManager.MakeLabel("Monthly Income (GH₵)", ThemeManager.BoldFont(),
+                                                      ThemeManager.TextDark, 32, 146, 340, 24))
+        txtMonthlyIncome = ThemeManager.MakeTextBox(32, 174, 460)
+        inputCard.Controls.Add(txtMonthlyIncome)
+
+        inputCard.Controls.Add(ThemeManager.MakeLabel("Number of Years Employed", ThemeManager.BoldFont(),
+                                                      ThemeManager.TextDark, 32, 224, 340, 24))
+        txtYearsEmployed = ThemeManager.MakeTextBox(32, 252, 460)
+        inputCard.Controls.Add(txtYearsEmployed)
+
+        inputCard.Controls.Add(ThemeManager.MakeLabel("Loan Amount Requested (GH₵)", ThemeManager.BoldFont(),
+                                                      ThemeManager.TextDark, 32, 302, 380, 24))
+        txtLoanAmount = ThemeManager.MakeTextBox(32, 330, 460)
+        inputCard.Controls.Add(txtLoanAmount)
+
+        ' Changing any input resets the result, so the repayment button
+        ' is re-enabled and the new details are checked afresh.
+        AddHandler txtApplicantName.TextChanged, AddressOf InputsChanged
+        AddHandler txtMonthlyIncome.TextChanged, AddressOf InputsChanged
+        AddHandler txtYearsEmployed.TextChanged, AddressOf InputsChanged
+        AddHandler txtLoanAmount.TextChanged, AddressOf InputsChanged
+
+        Dim btnCheck As Button = ThemeManager.MakeButton("Check Eligibility", 32, 392, 460, 48, False)
+        AddHandler btnCheck.Click, AddressOf CheckClicked
+        inputCard.Controls.Add(btnCheck)
+
+        btnCalculate = ThemeManager.MakeButton("Calculate Repayment", 32, 452, 460, 48, True)
+        AddHandler btnCalculate.Click, AddressOf CalculateClicked
+        inputCard.Controls.Add(btnCalculate)
+
+        Dim btnClear As Button = ThemeManager.MakeButton("Clear", 32, 514, 460, 48, False)
+        AddHandler btnClear.Click, AddressOf ClearClicked
+        inputCard.Controls.Add(btnClear)
+        Me.Controls.Add(inputCard)
+
+        ' ---- Result card (right) ----
+        Dim resultCard As Panel = ThemeManager.MakeCard(584, 112, 500, 592)
+        resultCard.Controls.Add(ThemeManager.MakeLabel("Loan result", ThemeManager.HeadingFont(),
+                                                       ThemeManager.Navy, 32, 24, 400, 28))
+
+        lblStatus = ThemeManager.MakeLabel("Enter the applicant details, then check eligibility.",
+                                           New Font("Segoe UI", 12.0F, FontStyle.Bold),
+                                           ThemeManager.TextMuted, 32, 70, 436, 58)
+        resultCard.Controls.Add(lblStatus)
+
+        resultCard.Controls.Add(ThemeManager.MakeLabel(
+            "Interest rate: 14% per year" & vbCrLf & "Loan duration: 2 years (24 monthly payments)",
+            ThemeManager.BodyFont(), ThemeManager.TextMuted, 32, 140, 436, 52))
+
+        ' Monthly repayment band.
+        Dim monthlyBand As New Panel()
+        monthlyBand.Location = New Point(32, 214)
+        monthlyBand.Size = New Size(436, 84)
+        monthlyBand.BackColor = ThemeManager.Navy
+        monthlyBand.Controls.Add(ThemeManager.MakeLabel("MONTHLY REPAYMENT",
+                                                        New Font("Segoe UI", 10.0F, FontStyle.Bold),
+                                                        Color.FromArgb(170, 193, 216), 22, 12, 260, 22))
+        lblMonthlyRepayment = ThemeManager.MakeLabel("GH₵0.00",
+                                                     New Font("Segoe UI", 21.0F, FontStyle.Bold),
+                                                     Color.White, 22, 38, 390, 40)
+        monthlyBand.Controls.Add(lblMonthlyRepayment)
+        resultCard.Controls.Add(monthlyBand)
+
+        resultCard.Controls.Add(ThemeManager.MakeLabel("Total Repayment (24 months)",
+                                                       ThemeManager.BodyFont(), ThemeManager.TextMuted,
+                                                       32, 324, 300, 26))
+        lblTotalRepayment = ThemeManager.MakeLabel("GH₵0.00",
+                                                   New Font("Segoe UI", 15.0F, FontStyle.Bold),
+                                                   ThemeManager.Navy, 32, 352, 436, 34)
+        resultCard.Controls.Add(lblTotalRepayment)
+
+        lblMessage = ThemeManager.MakeLabel("", ThemeManager.BoldFont(),
+                                            ThemeManager.ErrorRed, 32, 404, 436, 52)
+        resultCard.Controls.Add(lblMessage)
+
+        Dim btnBack As Button = ThemeManager.MakeButton("Back to Dashboard", 32, 514, 436, 48, False)
+        AddHandler btnBack.Click, Sub(sender As Object, e As EventArgs) Me.Close()
+        resultCard.Controls.Add(btnBack)
+        Me.Controls.Add(resultCard)
+
         txtApplicantName.Focus()
     End Sub
 
-    Private Sub BuildInputCard()
-        Dim card As RoundedPanel = ThemeManager.Card(Me, 32, 132, 470, 420)
-        ThemeManager.MakeLabel(card, "Applicant Details", 28, 22, True, 13)
-
-        ThemeManager.MakeLabel(card, "Applicant Name", 28, 60, True, 10.5)
-        txtApplicantName = ThemeManager.MakeTextBox(card, 28, 86, 414)
-
-        ThemeManager.MakeLabel(card, "Monthly Income (GH₵)", 28, 132, True, 10.5)
-        txtMonthlyIncome = ThemeManager.MakeTextBox(card, 28, 158, 414)
-
-        ThemeManager.MakeLabel(card, "Number of Years Employed", 28, 204, True, 10.5)
-        txtYearsEmployed = ThemeManager.MakeTextBox(card, 28, 230, 414)
-
-        ThemeManager.MakeLabel(card, "Loan Amount Requested (GH₵)", 28, 276, True, 10.5)
-        txtLoanAmount = ThemeManager.MakeTextBox(card, 28, 302, 414)
-
-        ThemeManager.MakeLabel(card, "Loan terms: 14% annual interest, 2 years",
-                               28, 356, False, 10, ThemeManager.GreyText)
-        ThemeManager.MakeLabel(card, "(24 monthly repayments)",
-                               28, 380, False, 10, ThemeManager.GreyText)
-
-        ' Changing eligibility inputs cancels any earlier approval.
-        AddHandler txtMonthlyIncome.TextChanged, AddressOf EligibilityInputsChanged
-        AddHandler txtYearsEmployed.TextChanged, AddressOf EligibilityInputsChanged
+    Private Sub InputsChanged(sender As Object, e As EventArgs)
+        recordedForCurrentInputs = False
+        btnCalculate.Enabled = True
     End Sub
 
-    Private Sub BuildSummaryCard()
-        Dim card As RoundedPanel = ThemeManager.Card(
-            Me, 530, 132, 478, 420, ThemeManager.SummaryBackground)
-        ThemeManager.MakeLabel(card, "Loan Summary", 28, 22, True, 13)
-        lblApplicantSummary = ThemeManager.MakeLabel(card, "", 28, 56, False, 10,
-                                                     ThemeManager.GreyText)
+    ' Reads and validates all four inputs. Returns False and shows a
+    ' clear message when anything is missing or not a valid number.
+    Private Function TryReadInputs(ByRef applicantName As String, ByRef monthlyIncome As Decimal,
+                                   ByRef yearsEmployed As Integer, ByRef loanAmount As Decimal) As Boolean
+        applicantName = txtApplicantName.Text.Trim()
+        monthlyIncome = 0D
+        yearsEmployed = 0
+        loanAmount = 0D
 
-        ThemeManager.MakeLabel(card, "Eligibility:", 28, 104, False, 11)
-        lblEligibility = ThemeManager.MakeLabel(card, "Not checked", 300, 104, True, 11)
-
-        ThemeManager.MakeLabel(card, "Annual Interest Rate:", 28, 148, False, 11)
-        ThemeManager.MakeLabel(card, "14%", 300, 148, True, 11)
-
-        ThemeManager.MakeLabel(card, "Loan Duration:", 28, 192, False, 11)
-        ThemeManager.MakeLabel(card, "2 years (24 months)", 300, 192, True, 11)
-
-        Dim band As New Panel With {
-            .Location = New Point(0, 238),
-            .Size = New Size(478, 92),
-            .BackColor = ThemeManager.Navy
-        }
-        card.Controls.Add(band)
-        ThemeManager.MakeLabel(band, "MONTHLY REPAYMENT", 28, 14, True, 11, Color.White)
-        lblMonthlyRepayment = ThemeManager.MakeLabel(band, "GH₵0.00", 300, 10, True, 15,
-                                                     Color.White)
-        ThemeManager.MakeLabel(band, "TOTAL REPAYMENT", 28, 54, True, 11,
-                               Color.FromArgb(190, 215, 235))
-        lblTotalRepayment = ThemeManager.MakeLabel(band, "GH₵0.00", 300, 50, True, 15,
-                                                   Color.FromArgb(190, 215, 235))
-
-        lblMessage = ThemeManager.MakeLabel(card, "", 28, 356, True, 12)
-    End Sub
-
-    Private Sub BuildButtons()
-        Dim btnCheck As Button = ThemeManager.MakeButton(
-            Me, "Check Eligibility", 32, 576, 240, 50, ThemeManager.SkyBlue)
-        AddHandler btnCheck.Click, AddressOf CheckEligibilityClicked
-        AcceptButton = btnCheck
-
-        btnRepayment = ThemeManager.MakeButton(
-            Me, "Calculate Loan Repayment", 292, 576, 280, 50, ThemeManager.Teal)
-        btnRepayment.Enabled = False
-        AddHandler btnRepayment.Click, AddressOf RepaymentClicked
-
-        Dim btnClear As Button = ThemeManager.MakeButton(
-            Me, "Clear Form", 592, 576, 190, 50, ThemeManager.GreyText)
-        AddHandler btnClear.Click, AddressOf ClearClicked
-
-        Dim btnBack As Button = ThemeManager.MakeButton(
-            Me, "Back to Dashboard", 802, 576, 206, 50, ThemeManager.Navy)
-        AddHandler btnBack.Click, Sub() Close()
-        CancelButton = btnBack
-    End Sub
-
-    Private Sub EligibilityInputsChanged(sender As Object, e As EventArgs)
-        ' Stale approvals must not be reused for changed details.
-        If _application IsNot Nothing Then
-            _application = Nothing
-            btnRepayment.Enabled = False
-            lblEligibility.Text = "Not checked"
-            lblMessage.Text = ""
-        End If
-    End Sub
-
-    Private Sub CheckEligibilityClicked(sender As Object, e As EventArgs)
-        If ValidationService.IsBlank(txtApplicantName.Text) Then
-            ValidationService.ShowWarning("Please enter the applicant name.")
+        If ValidationService.IsBlank(applicantName) Then
+            lblMessage.Text = "Please enter the applicant name."
             txtApplicantName.Focus()
-            Return
+            Return False
         End If
-
-        Dim income As Decimal
-        If Not ValidationService.TryPositiveAmount(txtMonthlyIncome.Text, income) Then
-            ValidationService.ShowWarning("Monthly income must be a valid positive number.")
+        If Not ValidationService.TryReadMoney(txtMonthlyIncome.Text, monthlyIncome) Then
+            lblMessage.Text = "Monthly income must be a number greater than zero."
             txtMonthlyIncome.Focus()
-            Return
+            txtMonthlyIncome.SelectAll()
+            Return False
         End If
-
-        Dim years As Integer
-        If Not ValidationService.TryNonNegativeWholeNumber(txtYearsEmployed.Text, years) Then
-            ValidationService.ShowWarning(
-                "Years employed must be a valid whole number (0 or more).")
+        If Not ValidationService.TryReadWholeNumber(txtYearsEmployed.Text, 0, 80, yearsEmployed) Then
+            lblMessage.Text = "Years employed must be a whole number (0 or more)."
             txtYearsEmployed.Focus()
-            Return
+            txtYearsEmployed.SelectAll()
+            Return False
         End If
-
-        Dim loanAmount As Decimal
-        If Not ValidationService.TryPositiveAmount(txtLoanAmount.Text, loanAmount) Then
-            ValidationService.ShowWarning("Loan amount must be greater than zero.")
+        If Not ValidationService.TryReadMoney(txtLoanAmount.Text, loanAmount) Then
+            lblMessage.Text = "Loan amount must be a number greater than zero."
             txtLoanAmount.Focus()
-            Return
+            txtLoanAmount.SelectAll()
+            Return False
         End If
 
-        _application = New LoanApplication With {
-            .ApplicantName = txtApplicantName.Text.Trim(),
-            .MonthlyIncome = income,
-            .YearsEmployed = years,
-            .LoanAmount = loanAmount,
-            .IsEligible = LoanService.IsEligible(income, years)
-        }
-        SessionData.RecordLoan(_application)
+        lblMessage.Text = ""
+        Return True
+    End Function
 
-        lblApplicantSummary.Text =
-            _application.ApplicantName & "  |  Income " & ThemeManager.Money(income) &
-            "  |  " & years.ToString() & " years  |  Loan " & ThemeManager.Money(loanAmount)
-        lblMonthlyRepayment.Text = "GH₵0.00"
-        lblTotalRepayment.Text = "GH₵0.00"
+    Private Sub CheckClicked(sender As Object, e As EventArgs)
+        Dim applicantName As String = ""
+        Dim monthlyIncome As Decimal
+        Dim yearsEmployed As Integer
+        Dim loanAmount As Decimal
+        If Not TryReadInputs(applicantName, monthlyIncome, yearsEmployed, loanAmount) Then Return
 
-        If _application.IsEligible Then
-            lblEligibility.Text = "Eligible"
-            lblEligibility.ForeColor = ThemeManager.Green
-            lblMessage.Text = "Loan Application Approved"
-            lblMessage.ForeColor = ThemeManager.Green
-            btnRepayment.Enabled = True
+        Dim application As LoanApplication = LoanService.ProcessApplication(
+            applicantName, monthlyIncome, yearsEmployed, loanAmount)
+        ShowResult(application, calculateRepayment:=False)
+    End Sub
+
+    Private Sub CalculateClicked(sender As Object, e As EventArgs)
+        Dim applicantName As String = ""
+        Dim monthlyIncome As Decimal
+        Dim yearsEmployed As Integer
+        Dim loanAmount As Decimal
+        If Not TryReadInputs(applicantName, monthlyIncome, yearsEmployed, loanAmount) Then Return
+
+        Dim application As LoanApplication = LoanService.ProcessApplication(
+            applicantName, monthlyIncome, yearsEmployed, loanAmount)
+        ShowResult(application, calculateRepayment:=True)
+    End Sub
+
+    Private Sub ShowResult(application As LoanApplication, calculateRepayment As Boolean)
+        If application.IsEligible Then
+            lblStatus.Text = "✓ Loan Application Approved"
+            lblStatus.ForeColor = ThemeManager.SuccessGreen
+            btnCalculate.Enabled = True
+            If calculateRepayment Then
+                lblMonthlyRepayment.Text = ThemeManager.Money(application.MonthlyRepayment)
+                lblTotalRepayment.Text = ThemeManager.Money(application.TotalRepayment)
+                RecordOnce(application)
+            Else
+                lblMonthlyRepayment.Text = "GH₵0.00"
+                lblTotalRepayment.Text = "GH₵0.00"
+            End If
         Else
-            lblEligibility.Text = "Not eligible"
-            lblEligibility.ForeColor = ThemeManager.Red
-            lblMessage.Text = "Loan Application Rejected"
-            lblMessage.ForeColor = ThemeManager.Red
-            btnRepayment.Enabled = False
+            ' Exact message from the assignment, and repayment is disabled.
+            lblStatus.Text = "Loan Application Rejected"
+            lblStatus.ForeColor = ThemeManager.ErrorRed
+            lblMonthlyRepayment.Text = "GH₵0.00"
+            lblTotalRepayment.Text = "GH₵0.00"
+            btnCalculate.Enabled = False
+            RecordOnce(application)
         End If
     End Sub
 
-    Private Sub RepaymentClicked(sender As Object, e As EventArgs)
-        If _application Is Nothing OrElse Not _application.IsEligible Then
-            ValidationService.ShowWarning(
-                "Check eligibility first. Repayment is only for approved applications.")
-            Return
-        End If
-
-        Try
-            LoanService.CalculateRepayment(_application)
-            lblMonthlyRepayment.Text = ThemeManager.Money(_application.MonthlyRepayment)
-            lblTotalRepayment.Text = ThemeManager.Money(_application.TotalRepayment)
-        Catch ex As OverflowException
-            ValidationService.ShowWarning("The loan amount is too large to process.")
-        End Try
+    Private Sub RecordOnce(application As LoanApplication)
+        If recordedForCurrentInputs Then Return
+        SessionData.RecordLoan(application)
+        recordedForCurrentInputs = True
     End Sub
 
     Private Sub ClearClicked(sender As Object, e As EventArgs)
@@ -202,14 +226,13 @@ Public Class TravelLoanForm
         txtMonthlyIncome.Clear()
         txtYearsEmployed.Clear()
         txtLoanAmount.Clear()
-        _application = Nothing
-        btnRepayment.Enabled = False
-        lblApplicantSummary.Text = ""
-        lblEligibility.Text = "Not checked"
-        lblEligibility.ForeColor = ThemeManager.Navy
+        lblStatus.Text = "Enter the applicant details, then check eligibility."
+        lblStatus.ForeColor = ThemeManager.TextMuted
         lblMonthlyRepayment.Text = "GH₵0.00"
         lblTotalRepayment.Text = "GH₵0.00"
         lblMessage.Text = ""
+        btnCalculate.Enabled = True
+        recordedForCurrentInputs = False
         txtApplicantName.Focus()
     End Sub
 

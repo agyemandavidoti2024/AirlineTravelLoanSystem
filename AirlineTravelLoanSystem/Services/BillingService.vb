@@ -1,25 +1,23 @@
-' Ticket billing calculations for Question 8.
-' Prices, services, VAT and premium category are defined here.
+' All the airline ticket billing rules from Question 8, Part B.
+' Keeping the calculation here (instead of inside the form) makes it
+' easy to test and easy to explain.
+Public Module BillingService
 
-Imports System.Collections.Generic
-
-Public Class BillingService
-
-    ' Ticket prices per passenger (Question 8).
+    ' Ticket prices per passenger.
     Public Const EconomyPrice As Decimal = 500D
     Public Const BusinessPrice As Decimal = 900D
     Public Const FirstClassPrice As Decimal = 1500D
 
-    ' Additional service charges per passenger (Question 8).
-    Public Const ExtraBaggageCharge As Decimal = 100D
-    Public Const InFlightMealCharge As Decimal = 80D
-    Public Const PriorityBoardingCharge As Decimal = 120D
+    ' Optional additional services, charged per passenger.
+    Public Const ExtraBaggagePrice As Decimal = 100D
+    Public Const InFlightMealPrice As Decimal = 80D
+    Public Const PriorityBoardingPrice As Decimal = 120D
 
     Public Const VatRate As Decimal = 0.15D          ' 15% VAT
-    Public Const PremiumLimit As Decimal = 10000D    ' Premium above GH₵10,000
+    Public Const PremiumThreshold As Decimal = 10000D ' above this = premium
 
-    ' Returns the ticket price for a travel class name.
-    Public Shared Function GetTicketPrice(travelClass As String) As Decimal
+    ' Returns the ticket price for the selected travel class.
+    Public Function TicketPriceFor(travelClass As String) As Decimal
         Select Case travelClass
             Case "Business Class"
                 Return BusinessPrice
@@ -31,49 +29,41 @@ Public Class BillingService
     End Function
 
     ' Calculates a complete bill and returns it as a BillingTransaction.
-    Public Shared Function CalculateBill(passengerName As String,
-                                         travelClass As String,
-                                         numberOfPassengers As Integer,
-                                         extraBaggage As Boolean,
-                                         inFlightMeal As Boolean,
-                                         priorityBoarding As Boolean) As BillingTransaction
-        Dim ticketPrice As Decimal = GetTicketPrice(travelClass)
+    Public Function CalculateBill(passengerName As String, travelClass As String,
+                                  numberOfPassengers As Integer,
+                                  extraBaggage As Boolean, inFlightMeal As Boolean,
+                                  priorityBoarding As Boolean) As BillingTransaction
+        Dim bill As New BillingTransaction()
+        bill.PassengerName = passengerName
+        bill.TravelClass = travelClass
+        bill.TicketPrice = TicketPriceFor(travelClass)
+        bill.NumberOfPassengers = numberOfPassengers
 
-        ' Additional services are charged per passenger.
-        Dim servicePerPassenger As Decimal = 0D
-        Dim services As New List(Of String)
+        ' Add up the optional services selected for one passenger.
+        Dim servicesPerPassenger As Decimal = 0D
         If extraBaggage Then
-            servicePerPassenger += ExtraBaggageCharge
-            services.Add("Extra Baggage")
+            servicesPerPassenger += ExtraBaggagePrice
+            bill.SelectedServices.Add("Extra Baggage")
         End If
         If inFlightMeal Then
-            servicePerPassenger += InFlightMealCharge
-            services.Add("In-flight Meal")
+            servicesPerPassenger += InFlightMealPrice
+            bill.SelectedServices.Add("In-flight Meal")
         End If
         If priorityBoarding Then
-            servicePerPassenger += PriorityBoardingCharge
-            services.Add("Priority Boarding")
+            servicesPerPassenger += PriorityBoardingPrice
+            bill.SelectedServices.Add("Priority Boarding")
         End If
+        bill.ServicesPerPassenger = servicesPerPassenger
 
-        Dim ticketCharges As Decimal = ticketPrice * numberOfPassengers
-        Dim serviceCharges As Decimal = servicePerPassenger * numberOfPassengers
-        Dim subtotal As Decimal = ticketCharges + serviceCharges
-        Dim vat As Decimal = subtotal * VatRate
-        Dim finalBill As Decimal = subtotal + vat
+        ' Business logic exactly as stated in the assignment.
+        bill.TicketCharges = bill.TicketPrice * numberOfPassengers
+        bill.ServiceCharges = servicesPerPassenger * numberOfPassengers
+        bill.Subtotal = bill.TicketCharges + bill.ServiceCharges
+        bill.VatAmount = bill.Subtotal * VatRate
+        bill.FinalBill = bill.Subtotal + bill.VatAmount
+        bill.IsPremium = bill.FinalBill > PremiumThreshold
 
-        Return New BillingTransaction With {
-            .PassengerName = passengerName,
-            .TravelClass = travelClass,
-            .TicketPrice = ticketPrice,
-            .NumberOfPassengers = numberOfPassengers,
-            .SelectedServices = services,
-            .TicketCharges = ticketCharges,
-            .AdditionalServiceCharges = serviceCharges,
-            .Subtotal = subtotal,
-            .Vat = vat,
-            .FinalBill = finalBill,
-            .IsPremium = finalBill > PremiumLimit
-        }
+        Return bill
     End Function
 
-End Class
+End Module
