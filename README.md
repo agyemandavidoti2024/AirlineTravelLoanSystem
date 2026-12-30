@@ -100,3 +100,5 @@ Requirements: Visual Studio with the **.NET 10 SDK** and the
       https://github.com/agyemandavidoti2024/AirlineTravelLoanSystem
 - [ ] Complete project folder on a labelled pendrive:
       `UEB3219224_AgyemanDavidOti_Level300_Project`
+
+Landing page photo: Max Chen on Pexels (free licence).

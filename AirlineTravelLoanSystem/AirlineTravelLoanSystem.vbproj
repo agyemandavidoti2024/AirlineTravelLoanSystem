@@ -21,20 +21,8 @@
 
   <!-- Background artwork, embedded into the application -->
   <ItemGroup>
-    <EmbeddedResource Include="Resources\bg_hero.png">
-      <LogicalName>AirlineTravelLoanSystem.Resources.bg_hero.png</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\bg_login.png">
-      <LogicalName>AirlineTravelLoanSystem.Resources.bg_login.png</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\bg_dashboard.png">
-      <LogicalName>AirlineTravelLoanSystem.Resources.bg_dashboard.png</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\bg_billing.png">
-      <LogicalName>AirlineTravelLoanSystem.Resources.bg_billing.png</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\bg_loan.png">
-      <LogicalName>AirlineTravelLoanSystem.Resources.bg_loan.png</LogicalName>
+    <EmbeddedResource Include="Resources\bg_hero.jpg">
+      <LogicalName>AirlineTravelLoanSystem.Resources.bg_hero.jpg</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
 

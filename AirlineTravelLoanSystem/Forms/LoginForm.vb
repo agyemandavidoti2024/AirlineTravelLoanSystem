@@ -1,6 +1,6 @@
 ' Login form (Question 8, Part A).
 ' Username: airlineadmin, Password: travel300
-' Split-screen layout: sign-in panel on the left, artwork on the right.
+' Split-screen layout: sign-in panel on the left, photo on the right.
 
 Imports System
 Imports System.Drawing
@@ -87,7 +87,7 @@ Public Class LoginForm
                                48, 528, False, 9, ThemeManager.GreyText)
     End Sub
 
-    ' Right panel: aircraft artwork.
+    ' Right panel: aircraft photo.
     Private Sub BuildArtworkPanel()
         Dim picture As New PictureBox With {
             .Location = New Point(460, 0),
@@ -96,6 +96,17 @@ Public Class LoginForm
             .Image = ThemeManager.BackgroundImage("bg_hero")
         }
         Controls.Add(picture)
+
+        Dim credit As New Label With {
+            .Text = "Photo: Max Chen / Pexels",
+            .Font = New Font("Segoe UI", 8),
+            .ForeColor = Color.White,
+            .BackColor = Color.Transparent,
+            .Location = New Point(806, 552),
+            .AutoSize = True
+        }
+        Controls.Add(credit)
+        credit.BringToFront()
     End Sub
 
     Private Sub ShowPasswordChanged(sender As Object, e As EventArgs)

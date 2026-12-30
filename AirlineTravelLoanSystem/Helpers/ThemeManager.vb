@@ -38,15 +38,17 @@ Public Class ThemeManager
         Return "GH₵" & amount.ToString("N2")
     End Function
 
-    ' Loads an embedded background image by name, e.g. "bg_login".
+    ' Loads an embedded image by name, e.g. "bg_hero".
     Public Shared Function BackgroundImage(name As String) As Image
         Dim assembly As Assembly = Assembly.GetExecutingAssembly()
-        Dim stream As Stream = assembly.GetManifestResourceStream(
-            "AirlineTravelLoanSystem.Resources." & name & ".png")
-        If stream Is Nothing Then
-            Return Nothing
-        End If
-        Return Image.FromStream(stream)
+        For Each ext As String In {".jpg", ".png"}
+            Dim stream As Stream = assembly.GetManifestResourceStream(
+                "AirlineTravelLoanSystem.Resources." & name & ext)
+            If stream IsNot Nothing Then
+                Return Image.FromStream(stream)
+            End If
+        Next
+        Return Nothing
     End Function
 
     ' Applies the standard window settings to a form.
@@ -60,14 +62,9 @@ Public Class ThemeManager
         form.StartPosition = FormStartPosition.CenterScreen
         form.Font = BodyFont
         form.BackColor = LightBackground
-        Dim bg As Image = BackgroundImage(backgroundName)
-        If bg IsNot Nothing Then
-            form.BackgroundImage = bg
-            form.BackgroundImageLayout = ImageLayout.Stretch
-        End If
     End Sub
 
-    ' Navy header band with title, subtitle and orange accent stripe.
+    ' Navy header band with title and subtitle, like an airline masthead.
     Public Shared Sub AddHeader(form As Form, title As String, subtitle As String)
         Dim header As New Panel With {
             .Location = New Point(0, 0),
