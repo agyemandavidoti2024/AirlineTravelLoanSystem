@@ -136,4 +136,4 @@ no business logic — they validate, call a service, and show the result.
 
 - Folder name: `UEB3219224_AgyemanDavidOti_Level300_Project`
 - Copy the complete folder to a labelled pendrive before 11 January 2027.
-- The project also needs to be committed and pushed to GitHub.
+- GitHub: https://github.com/agyemandavidoti2024/AirlineTravelLoanSystem

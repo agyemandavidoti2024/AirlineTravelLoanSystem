@@ -12,7 +12,7 @@ implemented in this project.
 | 3 | Separate forms for each module | `Forms\LoginForm.vb`, `DashboardForm.vb`, `AirlineBillingForm.vb`, `TravelLoanForm.vb` (+ About, Receipt) | ✔ |
 | 4 | Proper navigation between forms | Login → Dashboard; sidebar opens Billing/Loan/About; Back buttons return; Logout → Login | ✔ |
 | 5 | Code commented appropriately | Comments throughout every file | ✔ |
-| 6 | Commit and push to GitHub | To be done by the student after running the project | ⏳ |
+| 6 | Commit and push to GitHub | Pushed to https://github.com/agyemandavidoti2024/AirlineTravelLoanSystem | ✅ |
 | 7 | Complete project folder on a labelled pendrive | Folder named `UEB3219224_AgyemanDavidOti_Level300_Project` | ⏳ |
 | 8 | Folder format IndexNumber_FullName_Level300_Project | `UEB3219224_AgyemanDavidOti_Level300_Project` | ✔ |
 
