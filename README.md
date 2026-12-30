@@ -39,6 +39,10 @@ The application has four forms in one Visual Studio project:
      where r = 0.14 / 12 and n = 24
    - Shows Monthly Repayment and Total Repayment
 
+## Form previews
+
+![AirlineTravelLoanSystem forms](docs/form-previews.png)
+
 ## How to open and run
 
 1. Open **AirlineTravelLoanSystem.sln** in Visual Studio (2019 or 2022).
@@ -64,6 +68,7 @@ UEB3219224_AgyemanDavidOti_Level300_Project/
 |-- AirlineTravelLoanSystem.sln          <- open this in Visual Studio
 |-- README.md
 |-- VIVA_GUIDE.md                        <- how to explain the project
+|-- PROJECT_REPORT.md / .pdf              <- full project report
 |-- SYSTEM_CHECK.md                      <- requirement-by-requirement audit
 `-- AirlineTravelLoanSystem/
     |-- AirlineTravelLoanSystem.vbproj

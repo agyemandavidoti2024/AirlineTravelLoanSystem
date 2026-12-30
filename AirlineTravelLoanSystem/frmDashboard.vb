@@ -16,6 +16,11 @@ Imports System.Windows.Forms
 ' the Airline Ticket Billing module, the Travel Loan module and Logout.
 Public Class frmDashboard
 
+    Private Sub frmDashboard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ' Show today's date on the Dashboard.
+        lblDate.Text = DateTime.Today.ToString("dddd, dd MMMM yyyy")
+    End Sub
+
     Private Sub btnAirlineBilling_Click(sender As Object, e As EventArgs) Handles btnAirlineBilling.Click
         ' Open the Airline Ticket Billing form. When it is closed,
         ' the user returns to this Dashboard.

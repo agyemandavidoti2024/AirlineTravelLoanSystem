@@ -102,11 +102,21 @@ Public Class frmTravelLoan
         '    M = -----------------
         '            (1 + r)^n - 1
         '    where P = loan amount, r = 0.14 / 12 and n = 24 months.
-        Dim monthlyRate As Double = CDbl(AnnualInterestRate) / 12.0
-        Dim factor As Double = Math.Pow(1.0 + monthlyRate, NumberOfPayments)
-        Dim monthlyRepayment As Decimal =
-            CDec(CDbl(loanAmount) * monthlyRate * factor / (factor - 1.0))
-        Dim totalRepayment As Decimal = monthlyRepayment * NumberOfPayments
+        Dim monthlyRepayment As Decimal
+        Dim totalRepayment As Decimal
+        Try
+            Dim monthlyRate As Double = CDbl(AnnualInterestRate) / 12.0
+            Dim factor As Double = Math.Pow(1.0 + monthlyRate, NumberOfPayments)
+            monthlyRepayment =
+                CDec(CDbl(loanAmount) * monthlyRate * factor / (factor - 1.0))
+            totalRepayment = monthlyRepayment * NumberOfPayments
+        Catch ex As OverflowException
+            ' Extremely large amounts cannot be processed.
+            MessageBox.Show("The loan amount is too large to process.",
+                            "Invalid Input", MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning)
+            Return
+        End Try
 
         ' 4. Display the monthly and total repayment.
         lblMonthlyRepayment.Text = FormatMoney(monthlyRepayment)

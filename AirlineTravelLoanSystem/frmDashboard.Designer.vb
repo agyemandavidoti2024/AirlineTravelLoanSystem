@@ -29,6 +29,7 @@ Partial Class frmDashboard
         Me.lblSubtitle = New System.Windows.Forms.Label()
         Me.pnlAccent = New System.Windows.Forms.Panel()
         Me.lblWelcome = New System.Windows.Forms.Label()
+        Me.lblDate = New System.Windows.Forms.Label()
         Me.lblInstruction = New System.Windows.Forms.Label()
         Me.btnAirlineBilling = New System.Windows.Forms.Button()
         Me.btnTravelLoan = New System.Windows.Forms.Button()
@@ -88,9 +89,20 @@ Partial Class frmDashboard
         Me.lblWelcome.ForeColor = System.Drawing.Color.FromArgb(15, 42, 68)
         Me.lblWelcome.Location = New System.Drawing.Point(40, 140)
         Me.lblWelcome.Name = "lblWelcome"
-        Me.lblWelcome.Size = New System.Drawing.Size(740, 35)
+        Me.lblWelcome.Size = New System.Drawing.Size(460, 35)
         Me.lblWelcome.TabIndex = 4
         Me.lblWelcome.Text = "Welcome, Airline Administrator"
+        ' lblDate
+        '
+        Me.lblDate.AutoSize = False
+        Me.lblDate.Font = New System.Drawing.Font("Segoe UI", 10!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblDate.ForeColor = System.Drawing.Color.FromArgb(108, 117, 125)
+        Me.lblDate.Location = New System.Drawing.Point(520, 148)
+        Me.lblDate.Name = "lblDate"
+        Me.lblDate.Size = New System.Drawing.Size(260, 28)
+        Me.lblDate.TabIndex = 5
+        Me.lblDate.Text = ""
+        Me.lblDate.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         ' lblInstruction
         '
         Me.lblInstruction.AutoSize = False
@@ -99,7 +111,7 @@ Partial Class frmDashboard
         Me.lblInstruction.Location = New System.Drawing.Point(40, 182)
         Me.lblInstruction.Name = "lblInstruction"
         Me.lblInstruction.Size = New System.Drawing.Size(740, 28)
-        Me.lblInstruction.TabIndex = 5
+        Me.lblInstruction.TabIndex = 6
         Me.lblInstruction.Text = "Select a module to continue."
         ' btnAirlineBilling
         '
@@ -109,7 +121,7 @@ Partial Class frmDashboard
         Me.btnAirlineBilling.Location = New System.Drawing.Point(40, 240)
         Me.btnAirlineBilling.Name = "btnAirlineBilling"
         Me.btnAirlineBilling.Size = New System.Drawing.Size(350, 110)
-        Me.btnAirlineBilling.TabIndex = 6
+        Me.btnAirlineBilling.TabIndex = 7
         Me.btnAirlineBilling.Text = "Airline Ticket Billing"
         Me.btnAirlineBilling.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnAirlineBilling.FlatAppearance.BorderSize = 0
@@ -124,7 +136,7 @@ Partial Class frmDashboard
         Me.btnTravelLoan.Location = New System.Drawing.Point(430, 240)
         Me.btnTravelLoan.Name = "btnTravelLoan"
         Me.btnTravelLoan.Size = New System.Drawing.Size(350, 110)
-        Me.btnTravelLoan.TabIndex = 7
+        Me.btnTravelLoan.TabIndex = 8
         Me.btnTravelLoan.Text = "Travel Loan Management"
         Me.btnTravelLoan.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnTravelLoan.FlatAppearance.BorderSize = 0
@@ -139,7 +151,7 @@ Partial Class frmDashboard
         Me.lblBillingDesc.Location = New System.Drawing.Point(40, 360)
         Me.lblBillingDesc.Name = "lblBillingDesc"
         Me.lblBillingDesc.Size = New System.Drawing.Size(350, 25)
-        Me.lblBillingDesc.TabIndex = 8
+        Me.lblBillingDesc.TabIndex = 9
         Me.lblBillingDesc.Text = "Ticket classes, extra services and 15% VAT"
         Me.lblBillingDesc.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         ' lblLoanDesc
@@ -150,7 +162,7 @@ Partial Class frmDashboard
         Me.lblLoanDesc.Location = New System.Drawing.Point(430, 360)
         Me.lblLoanDesc.Name = "lblLoanDesc"
         Me.lblLoanDesc.Size = New System.Drawing.Size(350, 25)
-        Me.lblLoanDesc.TabIndex = 9
+        Me.lblLoanDesc.TabIndex = 10
         Me.lblLoanDesc.Text = "Eligibility check and monthly repayment"
         Me.lblLoanDesc.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         ' btnLogout
@@ -161,7 +173,7 @@ Partial Class frmDashboard
         Me.btnLogout.Location = New System.Drawing.Point(300, 400)
         Me.btnLogout.Name = "btnLogout"
         Me.btnLogout.Size = New System.Drawing.Size(220, 48)
-        Me.btnLogout.TabIndex = 10
+        Me.btnLogout.TabIndex = 11
         Me.btnLogout.Text = "Logout"
         Me.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnLogout.FlatAppearance.BorderSize = 0
@@ -176,7 +188,7 @@ Partial Class frmDashboard
         Me.lblStudent.Location = New System.Drawing.Point(40, 480)
         Me.lblStudent.Name = "lblStudent"
         Me.lblStudent.Size = New System.Drawing.Size(740, 25)
-        Me.lblStudent.TabIndex = 11
+        Me.lblStudent.TabIndex = 12
         Me.lblStudent.Text = "Agyeman David Oti  |  UEB3219224  |  Level 300"
         Me.lblStudent.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         ' lblCourse
@@ -187,7 +199,7 @@ Partial Class frmDashboard
         Me.lblCourse.Location = New System.Drawing.Point(40, 505)
         Me.lblCourse.Name = "lblCourse"
         Me.lblCourse.Size = New System.Drawing.Size(740, 22)
-        Me.lblCourse.TabIndex = 12
+        Me.lblCourse.TabIndex = 13
         Me.lblCourse.Text = "INFT 365 - Programming with VB.Net  |  Question 8"
         Me.lblCourse.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
@@ -200,6 +212,7 @@ Partial Class frmDashboard
         Me.Controls.Add(Me.pnlHeader)
         Me.Controls.Add(Me.pnlAccent)
         Me.Controls.Add(Me.lblWelcome)
+        Me.Controls.Add(Me.lblDate)
         Me.Controls.Add(Me.lblInstruction)
         Me.Controls.Add(Me.btnAirlineBilling)
         Me.Controls.Add(Me.btnTravelLoan)
@@ -225,6 +238,7 @@ Partial Class frmDashboard
     Friend WithEvents lblSubtitle As System.Windows.Forms.Label
     Friend WithEvents pnlAccent As System.Windows.Forms.Panel
     Friend WithEvents lblWelcome As System.Windows.Forms.Label
+    Friend WithEvents lblDate As System.Windows.Forms.Label
     Friend WithEvents lblInstruction As System.Windows.Forms.Label
     Friend WithEvents btnAirlineBilling As System.Windows.Forms.Button
     Friend WithEvents btnTravelLoan As System.Windows.Forms.Button
