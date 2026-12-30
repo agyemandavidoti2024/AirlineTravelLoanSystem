@@ -1,5 +1,6 @@
 ' Login form (Question 8, Part A).
 ' Username: airlineadmin, Password: travel300
+' Split-screen layout: sign-in panel on the left, artwork on the right.
 
 Imports System
 Imports System.Drawing
@@ -16,77 +17,88 @@ Public Class LoginForm
     Private chkShowPassword As CheckBox
 
     Public Sub New()
-        ThemeManager.StyleForm(Me, "Airline Travel Loan System - Login",
-                               920, 560, "bg_login")
-        BuildBrandingPanel()
-        BuildLoginCard()
+        Text = "Airline Travel Loan System"
+        ClientSize = New Size(980, 580)
+        FormBorderStyle = FormBorderStyle.FixedSingle
+        MaximizeBox = False
+        StartPosition = FormStartPosition.CenterScreen
+        Font = ThemeManager.BodyFont
+        BackColor = Color.White
+
+        BuildSignInPanel()
+        BuildArtworkPanel()
         txtUsername.Focus()
     End Sub
 
-    ' Left navy branding panel.
-    Private Sub BuildBrandingPanel()
+    ' Left panel: heading and sign-in fields, left aligned.
+    Private Sub BuildSignInPanel()
         Dim panel As New Panel With {
             .Location = New Point(0, 0),
-            .Size = New Size(360, 560),
-            .BackColor = ThemeManager.Navy
+            .Size = New Size(460, 580),
+            .BackColor = Color.White
         }
-        Dim accent As New Panel With {
-            .Location = New Point(360, 0),
-            .Size = New Size(6, 560),
-            .BackColor = ThemeManager.Orange
-        }
-        ThemeManager.MakeLabel(panel, "✈", 36, 70, True, 44, Color.White)
-        ThemeManager.MakeLabel(panel, "Airline Travel", 36, 150, True, 26, Color.White)
-        ThemeManager.MakeLabel(panel, "Loan System", 36, 190, True, 26, Color.White)
-        ThemeManager.MakeLabel(panel, "Ticket billing and travel loan", 38, 245, False, 11,
-                               Color.FromArgb(190, 215, 235))
-        ThemeManager.MakeLabel(panel, "management in one platform.", 38, 268, False, 11,
-                               Color.FromArgb(190, 215, 235))
-        ThemeManager.MakeLabel(panel, "INFT 365 - Programming with VB.NET", 38, 470, False, 9.5,
-                               Color.FromArgb(190, 215, 235))
-        ThemeManager.MakeLabel(panel, "Agyeman David Oti  |  UEB3219224", 38, 495, True, 9.5,
-                               Color.White)
         Controls.Add(panel)
-        Controls.Add(accent)
-    End Sub
 
-    ' Right white login card.
-    Private Sub BuildLoginCard()
-        Dim card As RoundedPanel = ThemeManager.Card(Me, 430, 80, 420, 400)
-        ThemeManager.MakeLabel(card, "Staff Login", 36, 30, True, 18)
-        ThemeManager.MakeLabel(card, "Sign in to access the dashboard", 36, 66, False, 10,
-                               ThemeManager.GreyText)
+        ThemeManager.MakeLabel(panel, "INFT 365  •  QUESTION 8", 48, 44, True, 9,
+                               ThemeManager.SkyBlue)
+        ThemeManager.MakeLabel(panel, "Airline Travel", 46, 72, True, 27)
+        ThemeManager.MakeLabel(panel, "Loan System", 46, 112, True, 27)
+        ThemeManager.MakeLabel(panel, "Ticket billing and travel loan management",
+                               48, 158, False, 10.5, ThemeManager.GreyText)
 
-        ThemeManager.MakeLabel(card, "Username", 36, 112, True, 10.5)
-        txtUsername = ThemeManager.MakeTextBox(card, 36, 138, 348)
+        ThemeManager.MakeLabel(panel, "Username", 48, 212, True, 10.5)
+        txtUsername = ThemeManager.MakeTextBox(panel, 48, 238, 364)
 
-        ThemeManager.MakeLabel(card, "Password", 36, 188, True, 10.5)
-        txtPassword = ThemeManager.MakeTextBox(card, 36, 214, 348)
+        ThemeManager.MakeLabel(panel, "Password", 48, 290, True, 10.5)
+        txtPassword = ThemeManager.MakeTextBox(panel, 48, 316, 364)
         txtPassword.PasswordChar = "*"c
 
         chkShowPassword = New CheckBox With {
             .Text = "Show password",
-            .Location = New Point(36, 256),
+            .Location = New Point(48, 360),
             .AutoSize = True,
             .Font = ThemeManager.SmallFont,
             .ForeColor = ThemeManager.Navy,
             .BackColor = Color.Transparent
         }
         AddHandler chkShowPassword.CheckedChanged, AddressOf ShowPasswordChanged
-        card.Controls.Add(chkShowPassword)
+        panel.Controls.Add(chkShowPassword)
 
         Dim btnLogin As Button = ThemeManager.MakeButton(
-            card, "Login", 36, 300, 168, 48, ThemeManager.SkyBlue)
+            panel, "Sign In", 48, 402, 364, 50, ThemeManager.Navy)
         AddHandler btnLogin.Click, AddressOf LoginClicked
         AcceptButton = btnLogin
 
-        Dim btnClear As Button = ThemeManager.MakeButton(
-            card, "Clear", 216, 300, 168, 48, ThemeManager.GreyText)
+        Dim btnClear As New Button With {
+            .Text = "Clear",
+            .Location = New Point(48, 462),
+            .Size = New Size(80, 32),
+            .Font = ThemeManager.SmallFont,
+            .ForeColor = ThemeManager.GreyText,
+            .BackColor = Color.White,
+            .FlatStyle = FlatStyle.Flat,
+            .Cursor = Cursors.Hand
+        }
+        btnClear.FlatAppearance.BorderSize = 0
         AddHandler btnClear.Click, AddressOf ClearClicked
+        panel.Controls.Add(btnClear)
+
+        ThemeManager.MakeLabel(panel, "Agyeman David Oti  |  UEB3219224  |  Level 300",
+                               48, 528, False, 9, ThemeManager.GreyText)
+    End Sub
+
+    ' Right panel: aircraft artwork.
+    Private Sub BuildArtworkPanel()
+        Dim picture As New PictureBox With {
+            .Location = New Point(460, 0),
+            .Size = New Size(520, 580),
+            .SizeMode = PictureBoxSizeMode.StretchImage,
+            .Image = ThemeManager.BackgroundImage("bg_hero")
+        }
+        Controls.Add(picture)
     End Sub
 
     Private Sub ShowPasswordChanged(sender As Object, e As EventArgs)
-        ' Toggle between masked and visible password characters.
         txtPassword.PasswordChar = If(chkShowPassword.Checked, ChrW(0), "*"c)
     End Sub
 
@@ -106,12 +118,10 @@ Public Class LoginForm
 
         If txtUsername.Text.Trim() = CorrectUsername AndAlso
            txtPassword.Text = CorrectPassword Then
-            ' Correct credentials: open the Dashboard.
             Hide()
             Using dashboard As New DashboardForm()
                 dashboard.ShowDialog()
             End Using
-            ' After logout, return here with the password cleared.
             txtPassword.Clear()
             Show()
             txtUsername.Focus()

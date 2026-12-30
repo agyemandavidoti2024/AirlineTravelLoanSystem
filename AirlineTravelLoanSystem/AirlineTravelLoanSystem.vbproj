@@ -21,6 +21,9 @@
 
   <!-- Background artwork, embedded into the application -->
   <ItemGroup>
+    <EmbeddedResource Include="Resources\bg_hero.png">
+      <LogicalName>AirlineTravelLoanSystem.Resources.bg_hero.png</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="Resources\bg_login.png">
       <LogicalName>AirlineTravelLoanSystem.Resources.bg_login.png</LogicalName>
     </EmbeddedResource>
